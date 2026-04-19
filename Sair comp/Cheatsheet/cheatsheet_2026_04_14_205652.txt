@@ -1,0 +1,199 @@
+**LLM Cheatsheet: Solving Logical Implication Problems**
+
+## Goal
+Determine whether a set of premises **logically implies** a conclusion.
+
+Notation:
+- Premises: `P1, P2, ..., Pn`
+- Conclusion: `C`
+- Question: does `P1 ∧ P2 ∧ ... ∧ Pn ⟹ C`?
+
+---
+
+## Core Definition
+`Premises imply Conclusion` iff **every** interpretation/model that makes all premises true also makes the conclusion true.
+
+Equivalent test:
+- `Premises ⟹ C` is true iff `Premises ∧ ¬C` is **unsatisfiable**
+
+So implication problems reduce to one of two tasks:
+1. **Prove** conclusion from premises
+2. **Find counterexample** where premises are true and conclusion is false
+
+---
+
+## Fast Decision Procedure
+
+### 1. Standardize the task
+Rewrite as:
+- Premises
+- Target conclusion
+
+Then ask:
+- Can I derive `C` from the premises?
+- Or can I make premises true while making `C` false?
+
+### 2. Try counterexample first
+To disprove implication:
+- Assume all premises true
+- Assume conclusion false
+- Check consistency
+
+If consistent: **No implication**
+If impossible: implication holds
+
+This is often fastest.
+
+### 3. If needed, derive formally
+Use:
+- Modus Ponens: `P`, `P→Q` ⇒ `Q`
+- Modus Tollens: `¬Q`, `P→Q` ⇒ `¬P`
+- Hypothetical Syllogism: `P→Q`, `Q→R` ⇒ `P→R`
+- Disjunctive Syllogism: `P∨Q`, `¬P` ⇒ `Q`
+- Conjunction: `P`, `Q` ⇒ `P∧Q`
+- Simplification: `P∧Q` ⇒ `P`
+- Addition: `P` ⇒ `P∨Q`
+- Resolution: `P∨Q`, `¬P∨R` ⇒ `Q∨R`
+
+---
+
+## Key Equivalences
+Use these to simplify quickly:
+
+- `P→Q` ≡ `¬P∨Q`
+- `P↔Q` ≡ `(P→Q) ∧ (Q→P)`
+- `¬(P∧Q)` ≡ `¬P∨¬Q`
+- `¬(P∨Q)` ≡ `¬P∧¬Q`
+- `¬¬P` ≡ `P`
+- Contrapositive: `P→Q` ≡ `¬Q→¬P`
+
+Quantifiers:
+- `∀x P(x)` means every x
+- `∃x P(x)` means at least one x
+- `¬∀x P(x)` ≡ `∃x ¬P(x)`
+- `¬∃x P(x)` ≡ `∀x ¬P(x)`
+
+---
+
+## Tactics by Formula Type
+
+### A. Pure propositional implication
+Best method:
+- Set conclusion false
+- See if premises can still be true
+
+Example pattern:
+- Premises: `P→Q`, `Q→R`
+- Conclusion: `P→R`
+Use chaining or contrapositive.
+
+### B. Conditional conclusion `A→B`
+To test whether premises imply `A→B`:
+- Either derive directly
+- Or set `A=true`, `B=false`, and see if premises can still hold
+
+Since `A→B` is false only when `A` true and `B` false.
+
+### C. Universal conclusion `∀x P(x)`
+To disprove:
+- Find one element `a` with `¬P(a)`
+
+To prove:
+- Let arbitrary `x`
+- Show `P(x)`
+
+### D. Existential conclusion `∃x P(x)`
+To prove:
+- Exhibit a witness from premises
+
+To disprove:
+- Show all objects fail `P`
+
+### E. Negated conclusion
+If conclusion is `¬P`, try to derive contradiction from assuming `P`.
+
+---
+
+## Common Valid Argument Forms
+- `P→Q, P ⟹ Q`
+- `P→Q, ¬Q ⟹ ¬P`
+- `P→Q, Q→R ⟹ P→R`
+- `P∨Q, ¬P ⟹ Q`
+- `∀x(P(x)→Q(x)), P(a) ⟹ Q(a)`
+- `∀x P(x) ⟹ P(a)`
+- `P(a) ⟹ ∃x P(x)`
+
+---
+
+## Common Invalid Patterns
+Do **not** use:
+- Affirming the consequent: `P→Q, Q ⟹ P` ❌
+- Denying the antecedent: `P→Q, ¬P ⟹ ¬Q` ❌
+- From `∃x P(x)` infer `P(a)` for a specific known `a` ❌
+- From `P(a)` infer `∀x P(x)` ❌
+
+Counterexample mindset:
+- To refute a bad inference, assign truth values making premises true and conclusion false.
+
+---
+
+## Quantifier Rules
+Valid:
+- Universal instantiation: `∀x P(x)` ⇒ `P(a)`
+- Existential generalization: `P(a)` ⇒ `∃x P(x)`
+
+Careful:
+- From `∃x P(x)`, introduce a **fresh witness**, not an arbitrary existing named object.
+- For universal proof, object must be arbitrary, not special.
+
+---
+
+## Set/Condition Translation Shortcuts
+- `A ⊆ B` means `∀x (x∈A → x∈B)`
+- `x∈A∩B` means `x∈A ∧ x∈B`
+- `x∈A∪B` means `x∈A ∨ x∈B`
+- `x∉A` means `¬(x∈A)`
+
+This often turns set implication problems into standard logic.
+
+---
+
+## Proof Strategy Template
+Use this compact workflow:
+
+1. **Translate** symbols/English precisely
+2. **Normalize** implications and negations
+3. **Attempt countermodel** to `Premises ∧ ¬Conclusion`
+4. If no countermodel, **derive conclusion**
+5. Check for quantifier scope mistakes
+6. Avoid invalid forms
+
+---
+
+## Minimal Answer Template
+When solving, format as:
+
+- Premises: `...`
+- Conclusion: `...`
+- Test: assume premises true and conclusion false
+- If consistent: **Does not imply**; give counterexample
+- If inconsistent: **Implies**
+- Brief justification: derivation or contradiction
+
+---
+
+## Micro-Checklist
+Before finalizing, verify:
+- Did I confuse `P→Q` with `Q→P`?
+- Did I test falsity conditions of the conclusion correctly?
+- Did I use a valid witness/arbitrary element for quantifiers?
+- Did I accidentally affirm the consequent or deny the antecedent?
+- Did I actually show impossibility of `Premises ∧ ¬Conclusion`?
+
+---
+
+## Golden Rule
+**Best universal method:**  
+To test implication, check whether **premises + negation of conclusion** can all be true together.  
+- Yes → **No implication**
+- No → **Implication holds**

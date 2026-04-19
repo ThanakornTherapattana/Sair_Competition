@@ -1,0 +1,33 @@
+CHEATSHEET:
+
+**1. Parse & Plan**:
+*   Identify all distinct variables in Equation 1 (Eq1). Count them.
+
+**2. Systematic Deduction (Primary Path)**:
+*   **Phase 1: Exhaustive Equal-Substitutions**.
+    * For **every** unordered pair of distinct variables in Eq1, set them equal, substitute into Eq1, and simplify to deduce new potential laws (e.g., idempotence, projection).
+*   **Phase 2: Test & Propagate**.
+    * **Crucial**: Any law derived in Phase 1 (e.g., x*y = x) must be tested by substituting it back into the *original* Eq1. If it makes Eq1 a tautology (true for all variable assignments), it is a valid universal property of the magma.
+    * If a valid universal property is found, use it to simplify Eq2. If Eq2 simplifies to an obvious identity (like x=x), the implication is TRUE. Construct a concise proof (≤4 steps).
+    * **Stop Condition**: If deduction yields a trivial magma (all products equal), implication is TRUE.
+    * **Critical Check**: If a derived law (like x*y=x) makes Eq2 simplify to a *non-identity* (e.g., x=y), this **does not** prove the implication false. You must find a concrete magma that satisfies the derived law (and thus Eq1) but violates Eq2. Proceed to counterexample search.
+
+**3. Exhaustive Counterexample Search (Fallback Path)**:
+*   **Trigger**: Phase 2 yields no valid, useful universal property that decides Eq2, OR a derived law simplifies Eq2 to a non-identity.
+*   **Method**: Systematically test small magmas. **Priority Order**: 1-element, then 2-element.
+*   **Verification Protocol (Non-Negotiable)**:
+    1.  **For Eq1**: You must verify the candidate magma satisfies Eq1 **for all possible assignments** of its variables over the magma's elements. For n variables, there are (size)^n assignments. Perform this check.
+    2.  **Only if** Step 1 passes, **then for Eq2**: Test if there exists **any** assignment where Eq2 evaluates to False.
+*   **Reporting a Counterexample**: You MUST explicitly:
+    *   Define the set (e.g., {0,1}) and the full operation table.
+    *   State it satisfies Eq1 universally (cite the verification).
+    *   Provide a *specific* assignment where Eq2 fails, showing the computation.
+*   **Common Pitfall**: The constant magma (all products equal) often satisfies Eq1. Test it first. If it makes Eq2 also hold, it is NOT a counterexample.
+*   If all common 2-element models (projection, constant, Boolean) fail as counterexamples, reconsider deduction or explore 3-element models cautiously.
+
+**4. Critical Pitfall Guards**:
+*   **False Derivation Trap**: A derived equation (like x*y=x) is NOT a universal law unless substituting it into ORIGINAL Eq1 yields an identity. Never assume independence.
+*   **Incomplete Verification**: A single satisfying assignment for Eq1 is meaningless. You must check **all** assignments for the chosen model size.
+*   **Counterexample Priority**: A verified counterexample (model satisfying Eq1 but not Eq2) immediately proves the implication FALSE. Deduction stops.
+*   **Overconfidence Guard**: If a derived law simplifies Eq2 to a non-identity (e.g., x=y), this is NOT a proof of falsity. You must exhibit a concrete model where the law holds and Eq2 fails. The existence of such a model is not guaranteed; you must find it.
+*   **Complexity Signal**: If derivation chains grow long (>5 steps) or circular, the implication is likely FALSE. Switch to counterexample search.

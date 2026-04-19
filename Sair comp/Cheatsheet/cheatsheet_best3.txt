@@ -1,0 +1,75 @@
+CHEATSHEET:
+Magma facts:
+- Only one binary operation * is available.
+- Assume NOTHING else: no associativity, no commutativity, no identity, no cancellation, no inverses, no order, no idempotence.
+
+Meaning of implication:
+- H implies T iff every magma satisfying H for all variable assignments also satisfies T for all variable assignments.
+
+Core discipline:
+- Pattern recognition first.
+- If no very short legal derivation is obvious, try small countermodels immediately.
+- Prefer FALSE unless a clean proof uses only the legal moves below.
+
+Only legal moves:
+- Rename variables.
+- Substitute arbitrary terms for variables in the whole law.
+- One-step congruence only:
+  from A=B infer A*C=B*C, and infer C*A=C*B.
+
+Hard bans:
+- No cancellation: from A*C=B*C infer nothing about A,B. From C*A=C*B infer nothing.
+- No factor elimination, no “outer factors disappear”, no “common suffix/prefix”.
+- No reassociation or dropping parentheses.
+- No commutativity or swapping sides inside *.
+- No extracting an inner equality from a bigger one.
+- No treating x=T*x as x=T. No treating x=x*T as T=id. No fixed-point shortcuts.
+- No claiming a term is independent of some variable unless an explicit equality of arbitrary terms proves it.
+
+Box rule: no inner rewriting
+- A law A=B may be used only on the entire instantiated side.
+- You may NOT spot a matching subexpression inside a larger term and replace it.
+- Example of legal use: from A=B infer (A*C)=(B*C).
+- Example of illegal use: inside X*(A*Y), replacing A by B directly without first deriving it by explicit congruence steps from the whole equation.
+
+Universality sanity check:
+- H holds for all assignments.
+- But a single schematic equation between composite terms does NOT by itself make the operation constant, left-projecting, right-projecting, idempotent, or singleton.
+- Fresh variables on one side do NOT mean that side is “arbitrary” or “independent”.
+- Do not jump from x*y = F(x,y,z,...) to “therefore x*y=x” or “therefore constant” without explicit legal equalities.
+
+Counterexample-first trigger:
+- If H is highly asymmetric, especially:
+  - one side is just a variable,
+  - RHS contains fresh variables not on LHS,
+  - variables occur only on one side,
+  - or H looks like x*y = complicated_term or x = complicated_term,
+  then test tiny standard magmas before proving.
+
+Tiny model checklist:
+- Right projection: a*b=b
+- Left projection: a*b=a
+- Right-zero / left-zero are the same two projections above
+- Constant magma: a*b=c for fixed c
+- 2-element tables are usually enough
+
+Fast evaluation patterns in standard magmas:
+- In right projection, every term evaluates to its rightmost variable.
+- In left projection, every term evaluates to its leftmost variable.
+- In a constant magma, every non-variable product is the same constant.
+Use this to test H quickly; if H holds and T fails, answer FALSE.
+
+Positive pattern trigger:
+- If H has shape x = F(...,x) or x = G(...)*x or x = x*G(...), test projection magmas first.
+- Such laws often collapse to x=x in right- or left-projection, and then T may also collapse there.
+- But do not invent a counterexample table unless H is actually verified in it.
+
+Proof standard:
+- Keep proofs very short.
+- Every line must come from substitution/renaming/one-step congruence.
+- If a proof needs “apply H again inside ...”, “simplify”, “cancel”, or “eliminate outer factors”, it is invalid.
+
+Decision rule:
+- TRUE only if there is a short, fully legal derivation.
+- Otherwise search for a 2-element counterexample.
+- If a candidate counterexample is found, verify H on the model before using it.

@@ -1,0 +1,80 @@
+CHEATSHEET:
+
+1. Core semantics
+- Work in bare magma syntax only. Parentheses matter; no associativity, cancellation, surjectivity, injectivity, or “arbitrary replacement”.
+- Eq1 ⇒ Eq2 means: every magma satisfying Eq1 universally also satisfies Eq2 universally.
+- A substitution into Eq1 yields an instance of Eq1. It becomes a reusable law only if variables remaining are still universally quantified.
+
+2. Safe TRUE triggers
+- Direct substitution instance: if Eq2 is an instance of Eq1, TRUE.
+- Singleton trigger: if some specialization of Eq1 has form u = T where variable u does not occur in T, then any model is one-element; TRUE.
+- Same-left transitivity: if two universal instances give the same left variable, e.g. x=A and x=B, then infer universal A=B. Never compare different left variables.
+
+3. What counts as a valid derived law
+- Allowed: variable identifications in Eq1; then transitivity between identities with identical left side.
+- After deriving L, immediately test whether L rewrites a subterm of Eq2. If not, deprioritize L.
+- A law is “useful” only if it strictly simplifies Eq2 or creates a new same-left comparison leading to such a simplification.
+
+4. Hard bans from past errors
+- Never infer x=x*x, projection, absorption, commutativity, or singleton unless proved by same-left transitivity or singleton trigger.
+- Never “simplify”, “cancel”, or “replace inner term by a fresh variable”.
+- Never argue “for arbitrary operation this term cannot always equal x”; models are only those already satisfying Eq1.
+- Never infer a*b=b or a*b=a from existence of terms like a=a*t or a=t*a. No surjectivity.
+- Never validate a counterexample by prose; verify Eq1 on all assignments.
+
+5. Rewrite-first loop
+- Generate only 1-step identifications of Eq1 that may match Eq2’s shapes.
+- From resulting identities, use same-left transitivity to get candidate laws.
+- Rewrite Eq2 greedily with any universal law found.
+- Repeat until:
+  (i) Eq2 becomes identical on both sides → TRUE, or
+  (ii) no derived law changes Eq2 at all → only then consider FALSE search.
+
+6. Shape-priority for derivations
+Prioritize specializations that target Eq2 exactly:
+- If Eq2 is x = T, seek laws rewriting outer pieces of T to x or shrinking nested subterms of T.
+- If Eq2 is S = T, seek laws rewriting either side toward the other.
+- Especially test identifications that create:
+  - idempotence-looking subterms: x*x
+  - absorption-looking subterms: (a*b)*a, a*(b*a), (a*b)*b, b*(a*b)
+  - projection-looking subterms: a*b
+only when those exact shapes occur in Eq2.
+
+7. Strong missed pattern: “plug Eq2-shape into Eq1”
+- When Eq1 is x = F(...), try identifications making F contain subterms appearing in Eq2.
+- If a derived law rewrites any proper subterm of Eq2, exhaust that rewrite chain before any counterexample search.
+- Do not stop after finding a law; use it immediately and repeatedly on Eq2.
+
+8. Decisive stop rule
+Go to counterexample search only if all hold:
+- no direct-instance proof
+- no singleton trigger
+- no same-left transitivity derivation currently rewrites Eq2
+- no untried 1-step identification of Eq1 obviously targets a subterm shape in Eq2
+
+9. Counterexample search order and verification
+Try only tiny verified magmas after proof exhaustion:
+- right projection a*b=b
+- left projection a*b=a
+- constant operation a*b=c
+- if needed, 2-element custom tables
+For each candidate:
+- Evaluate Eq1 on every assignment of its variables. If any fail, discard.
+- Only after Eq1 is fully verified, test Eq2.
+- One failing assignment for Eq2 gives FALSE.
+
+10. Projection diagnostics that fix past errors
+- Under right projection, any term evaluates to its rightmost leaf variable.
+- Under left projection, any term evaluates to its leftmost leaf variable.
+Use this as a fast universal check for Eq1/Eq2 before inventing derivations.
+- Many past false TRUEs are killed immediately this way: if Eq1 holds in a projection model and Eq2 fails there, answer FALSE.
+
+11. Anti-fabrication rules for FALSE
+- Never present a model unless Eq1 was checked on all assignments.
+- Never reuse a table that was only “suggestive”.
+- If a proposed counterexample is a projection magma, compute Eq1/Eq2 by leaf-variable reading, not by intuition.
+
+12. Bias correction tuned to failures
+- Prefer TRUE only with an explicit Eq2 rewrite chain or singleton trigger.
+- Prefer FALSE only with a fully verified counterexample.
+- If tempted to claim a strong law from one equation alone, re-check: did it come from same-left transitivity? does it rewrite Eq2? if not, do not use it.

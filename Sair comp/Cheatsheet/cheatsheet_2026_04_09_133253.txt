@@ -1,0 +1,39 @@
+CHEATSHEET:
+
+**1. Parse & Plan**:
+*   Identify all distinct variables in Equation 1 (Eq1). Count them.
+*   **Critical Initial Check**: If the RHS of Eq1 does NOT contain the LHS variable (e.g., `x = F(y,z)`), then Eq1 forces a trivial magma (all elements equal). Implication is TRUE. Proceed to proof.
+*   **Instance Check**: Before deduction, check if Eq2 is a direct variable substitution instance of Eq1. If yes, implication is TRUE immediately.
+
+**2. Systematic Deduction (PROOF-FIRST MANDATE)**:
+*   **Phase 1: Exhaustive Equal-Substitutions**.
+    * For **every** unordered pair of distinct variables in Eq1, set them equal, substitute into Eq1, and simplify. Deduce candidate laws (e.g., `x*x = x`, `x*y = x`, `x*y = y`, `x = y`).
+*   **Phase 2: Validate & Apply Universal Laws**.
+    * **Law Validation Test (Non-Negotiable)**: Any candidate law must be substituted back into the *original* Eq1. If it reduces Eq1 to an identity (e.g., `x = x`), it is a **valid universal consequence** of Eq1. Any magma satisfying Eq1 MUST satisfy this law.
+    * **Proof-First Mandate (STRICT)**: Upon finding a valid universal law, you MUST immediately and fully attempt to prove the implication TRUE. **DO NOT** jump to counterexample search.
+        1. Use the law to simplify Eq2.
+        2. **Critical Check**: If the law simplifies Eq2 to an obvious identity (e.g., `x = x`, `x*y = x*y`), the implication is TRUE. Construct a concise proof (≤4 steps).
+        3. **If Eq2 simplifies to a non-identity (e.g., `x = y`)**: This is **NOT** a proof of falsity. You must now check if the derived law *itself* forces that non-identity to be universally true. For example, if the law is `x*y = x`, then does it imply `x = y` for all x,y? (It does not; a two-element left-projection magma is a counterexample to that implication). Therefore, you must now find a concrete magma that satisfies the derived law (and thus Eq1) but violates Eq2. This requires a targeted counterexample search *for that specific law*.
+    * **Stop Condition**: If deduction yields a trivial magma (all products equal or a one-element set), implication is TRUE.
+    * **Common Universal Laws to Test**: Systematically check if Eq1 implies: idempotence (`x*x=x`), left projection (`x*y=x`), right projection (`x*y=y`), commutativity (`x*y=y*x`), or variable elimination (e.g., `x*y = x*z`). Validate each.
+
+**3. Exhaustive Counterexample Search (Fallback Path)**:
+*   **Trigger**: Phase 2 yields **no** valid universal property, OR a valid property simplifies Eq2 to a non-identity and you must now search for a model where that property holds and Eq2 fails.
+*   **Method**: Systematically test small magmas. **Priority Order**: 1-element, then 2-element.
+*   **Verification Protocol (Non-Negotiable)**:
+    1.  **For Eq1**: You must verify the candidate magma satisfies Eq1 **for all possible assignments** of its variables over the magma's elements. For n variables, there are (size)^n assignments. Perform this check.
+    2.  **Only if** Step 1 passes, **then for Eq2**: Test if there exists **any** assignment where Eq2 evaluates to False.
+*   **Reporting a Counterexample**: You MUST explicitly:
+    *   Define the set (e.g., {0,1}) and the full operation table.
+    *   State it satisfies Eq1 universally (cite the verification).
+    *   Provide a *specific* assignment where Eq2 fails, showing the computation.
+*   **Common Pitfall**: The constant magma (all products equal) often satisfies Eq1. Test it first. If it makes Eq2 also hold, it is NOT a counterexample.
+*   If all common 2-element models (projection, constant) fail as counterexamples, reconsider deduction. A 3-element search may be needed but is rare.
+
+**4. Critical Pitfall Guards & Bias Correction**:
+*   **False Derivation Trap**: A derived equation is NOT a universal law unless substituting it into ORIGINAL Eq1 yields an identity. Never assume independence.
+*   **Proof Before Search (STRICT)**: The existence of a strong universal law (like projection: `x*y=x`) is a **signal to attempt a proof, not to guess FALSE**. Complexity is never evidence for falsity.
+*   **Incomplete Verification**: A single satisfying assignment for Eq1 is meaningless. You must check **all** assignments for the chosen model size.
+*   **Counterexample Priority**: A verified counterexample (model satisfying Eq1 but not Eq2) immediately proves the implication FALSE. Deduction stops.
+*   **Overconfidence Guard**: If a derived law simplifies Eq2 to a non-identity (e.g., `x=y`), this is NOT a proof of falsity. You must exhibit a concrete model where the law holds and Eq2 fails. The existence of such a model is not guaranteed; you must find it or conclude TRUE if search is exhaustive.
+*   **Bias Correction**: Agent1 is biased toward FALSE. When in doubt, re-enter the deduction phase. A TRUE proof is often shorter than a counterexample search. A universal law that simplifies Eq2 to a non-identity requires a targeted counterexample search for that specific scenario. If no such counterexample is found in small magmas, reconsider if the law forces a stronger property that makes Eq2 hold.

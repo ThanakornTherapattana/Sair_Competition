@@ -1,0 +1,47 @@
+CHEATSHEET:
+- Assume only one binary operation with fixed parentheses. No associativity, commutativity, identity, cancellation, or simplification.
+
+- Decide TRUE only from a short valid derivation from Eq1. Decide FALSE only from a fully checked magma satisfying Eq1 for all assignments and falsifying Eq2 somewhere.
+
+Safe proof rules
+- Allowed: variable renaming; taking an instance of Eq1 by substituting terms for variables; outer congruence only:
+  from A=B infer A*C=B*C and C*A=C*B.
+- Deep rewriting is NOT automatic. You may replace a deep subterm only if you can list the exact outer context chain layer by layer. If you cannot name each enclosing “_*” or “*_” step, the rewrite is invalid.
+- Never use “by repeated substitution” unless every intermediate equality is explicit.
+- Never cancel, reassociate, commute, or treat similar-looking terms as equal.
+
+What Eq1 usually tells you
+- Eq1 controls only its exact term shape and direct substitution instances.
+- If Eq1 equates composite terms with different variable sets, conclude only that those composite terms share a value-pattern. Do NOT conclude the operation is constant, projection, or singleton unless you explicitly derive a*b=c for arbitrary a,b.
+- If a term on one side omits some variable, that loss of dependence is local to that term shape only.
+
+Strong useful pattern
+- If Eq1 has outer form x = x*T(...) or x = T(...)*x, try to extract a reusable schema only for that same outer shape:
+  x = x*U(...) or x = U(...)*x for suitable substitution instances U.
+- This often yields a right-zero/left-zero law for a family of terms, not for all products.
+- Reuse that schema only when Eq2 has the same outer shape. Do NOT jump from x=x*U to “a*b=a” globally.
+
+Quick checks before claiming TRUE
+- Variable-dependence check: if your claimed consequence makes a general product a*b ignore b or a, verify Eq1 really proves that for arbitrary a,b. A law about one nested term does not justify erasing variables from all products.
+- If Eq2 has variables in places not matched by your derived schema, your proof is probably invalid.
+- Repeated forms like x*x or y*y are not global constants unless you prove a*a=b*b for all a,b.
+
+Good short tactics
+- Try variable identification in Eq1 (set variables equal, rename, compare two instances).
+- Try substituting the whole RHS/LHS of one instance into another only with explicit outer congruence.
+- Prefer exact pattern matching over long algebra.
+
+Counterexample discipline
+- Use tiny magmas, usually 2 elements.
+- Before presenting a counterexample, sanity-check Eq1 universally:
+  if Eq1 is x = RHS and your table makes RHS constant or unable to output both 0 and 1 as x varies, Eq1 cannot hold in a nontrivial 2-element magma.
+  More generally, ask: can the RHS of Eq1 return every required left-side value under all assignments?
+- Then verify Eq1 for ALL assignments, not just sample rows.
+- After Eq1 is fully verified, give one assignment falsifying Eq2.
+- If universal verification of Eq1 is missing, the counterexample is invalid.
+
+Red flags to reject immediately
+- “Therefore constant/projection/singleton” from one cross-variable equality.
+- Rewriting inside a nested term without explicit context chain.
+- Any fake cancellation such as inferring from A*B=A*C that B=C, or from x=T(x,...) that inner parts must match.
+- Any proof that silently drops a variable from Eq2.

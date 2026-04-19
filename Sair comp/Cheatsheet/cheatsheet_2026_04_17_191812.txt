@@ -1,0 +1,63 @@
+CHEATSHEET:
+Core facts
+- A magma has only one binary operation. Assume NOTHING else.
+- To show implication, you need one of:
+  1) a valid derivation of Equation 2 from Equation 1 using allowed rules only, or
+  2) a fully verified counterexample magma.
+- If you have neither, abstain; do not invent a proof or a counterexample.
+
+Fast pattern check on Equation 1
+- Compare variable dependence on both sides.
+- If a side omits some variable, that may force loss of dependence — but only for that exact term shape.
+- Do NOT jump from one equation to a global law like “constant”, “left/right projection”, or “singleton” unless you explicitly derive it for arbitrary independent variables.
+
+Variable-survival test
+- Track which variables still visibly affect each side after any legitimate simplification.
+- If a variable still survives in the term, do NOT claim the term is constant/projection/singleton.
+- A repeated subterm like w*w is NOT automatically a global constant. You need a derivation of (a*a)=(b*b) for arbitrary a,b before treating x*x as one fixed value.
+- From equations like x = T(...,x,...) you may conclude only that this composite term can reproduce x. You may NOT conclude projection or one-element magma unless you derive collapse for arbitrary replacements.
+
+Dependency check against Equation 2
+- Before saying TRUE from an alleged structure, compare dependencies in Equation 2.
+- If your proposed structure would make Equation 2 ignore some variables, verify Equation 1 really forces the same independence.
+- Extra variables on Equation 2 cannot be erased by wishful “constancy”.
+
+Allowed derivation rules only
+- Renaming variables.
+- Substitution by taking any instance of Equation 1.
+- Outermost congruence only:
+  from A=B infer A*C=B*C and C*A=C*B.
+- Parentheses must stay exactly as written unless changed by substituting an entire equal term.
+
+Forbidden moves
+- Cancellation of any kind.
+- Reassociation.
+- Commutativity.
+- Identity/absorbing-element assumptions.
+- Rewriting a proper subterm deep inside a term unless that whole surrounding context is justified by repeated outermost congruence.
+- “By repeated substitution/congruence” without naming the exact instance and exact outer context.
+- Replacing a term by an intuitive simpler form.
+
+Anti-fake-algebra rule
+- If you cannot state:
+  1) which instance of Equation 1 or previous equality you used, and
+  2) the exact outer context applied by congruence,
+  then the step is invalid.
+- Small models often hallucinate cancellation/projection. Reject such steps immediately.
+
+How to reason safely
+- Prefer pattern recognition over long algebra.
+- Try very short consequences of Equation 1 by variable identification: set variables equal, swap names, compare special cases.
+- But every claimed consequence must still be an explicit instance or a short congruence consequence.
+- If Equation 1 only shows some composite term equals another composite term, keep that local; do not globalize it.
+
+Counterexample discipline
+- Use only tiny magmas (usually 2 elements).
+- A counterexample is valid only if Equation 1 is checked for ALL assignments.
+- After that, show ONE assignment where Equation 2 fails.
+- If full verification is missing, the counterexample is invalid.
+
+Decision discipline
+- TRUE only with a valid derivation.
+- FALSE only with a fully verified counterexample.
+- Otherwise abstain/unknown internally; never force TRUE from “no counterexample found”.

@@ -1,0 +1,85 @@
+CHEATSHEET:
+
+1. Parse safely
+- Work in pure magma logic only: no associativity, no cancellation, no surjectivity, no “common factor cancellation”, no replacing a subterm by a variable unless justified by a universal law.
+- Eq1 ⇒ Eq2 means: every magma satisfying Eq1 for all assignments also satisfies Eq2 for all assignments.
+- A substitution into Eq1 gives only an instance of Eq1, not a new universal law by itself.
+
+2. Immediate TRUE cases
+- If Eq2 is a direct substitution instance of Eq1, TRUE.
+- If Eq1 has form x = T and x does not occur in T, then for any a,b choose x=a and x=b with same other variables; both equal T, so a=b. Thus every model is one-element; TRUE.
+- More generally, if Eq1 has form variable = term-without-that-variable, conclude one-element immediately. Do not use weaker “projection implies one-element” shortcuts.
+
+3. How to derive valid universal laws from Eq1
+Only keep a candidate law L if Eq1 + L collapses symbolically to an identity for all variables, or if L is obtained by a sound variable-identification argument:
+- Variable identification: substitute equalities between variables into Eq1 (e.g. y:=x, z:=y) to get simpler identities.
+- Compare specialized instances only by transitivity through the same left side: if Eq1 gives x = A and x = B, then infer A = B. If it gives x = A and y = B, you may not infer A=B.
+- From A = B obtained above, you may further specialize variables.
+- A derived law is usable only if it is itself universal in all variables appearing in it.
+
+4. Forbidden inference patterns (major source of past errors)
+- Never “cancel” an outer multiplication from A*C = B*C or C*A = C*B.
+- Never infer x=y from a projection law alone (x*y=x or x*y=y does NOT force one-element).
+- Never claim “varying v makes v*u arbitrary”; magmas need not be surjective.
+- Never reassociate terms. Parentheses are fixed.
+- Never validate a counterexample with prose like “Eq1 reads x=y” unless x=y truly holds for all assignments in that magma.
+
+5. Proof-first loop: derive only properties that reduce Eq2
+Priority of useful laws:
+- Idempotence forms: x*x=x, x*x=y? (usually dangerous unless one-element follows)
+- Projection forms: x*y=x or x*y=y
+- Absorption forms: (x*y)*x=x, x*(y*x)=x, ((x*y)*z)=x, etc.
+- Commutativity only if it directly rewrites Eq2
+Procedure:
+a) Generate 1-step specializations of Eq1 by identifying variables in all meaningful ways.
+b) From pairs with same left side variable, equate RHSs.
+c) Test whether any obtained law rewrites a subterm of Eq2.
+d) If yes, rewrite Eq2 fully before deriving more.
+e) Stop proof search once Eq2 becomes an identity. If no derived law changes Eq2, move toward counterexample search.
+
+6. Mandatory rewrite step for TRUE detection
+Whenever a universal law is found, immediately try to rewrite every matching subterm of Eq2.
+- Repeat until no change.
+- If Eq2 reduces to identical terms, TRUE.
+- If a law does not simplify Eq2 at all, deprioritize it.
+
+7. Strong pattern that was previously missed
+If Eq1 gives x = F(..., y, z, ...) and by identifying variables you can derive a projection/absorption law on the exact shapes appearing inside Eq2, use it aggressively.
+Example schema:
+- From x = ((x*y)*z)*(y*y), setting z:=y gives x = ((x*y)*y)*(y*y).
+- If a derived law such as (a*b)*b = a or b*b = b follows soundly, rewrite Eq2 immediately.
+Key lesson: do not jump to FALSE before exhausting rewrites from absorptions/projections extracted from Eq1.
+
+8. When to stop derivation
+Stop and go to counterexample search only if all are true:
+- no one-element criterion applies
+- no direct instance proof
+- no soundly derived universal law rewrites Eq2 any further
+- no fresh variable-identification of Eq1 is likely to create a law matching a subterm of Eq2
+
+9. Counterexample search: precision rules
+Search tiny magmas only after proof exhaustion.
+Order:
+- 2-element right projection: a*b=b
+- 2-element left projection: a*b=a
+- 2-element constant operations
+- other simple tables if needed
+For each candidate:
+- Verify Eq1 on all assignments of its variables. If any fail, discard.
+- Then test Eq2; one failing assignment gives FALSE.
+- Report only an actually verified model. Never mix models or say “with a different operation instead”.
+
+10. Fast falsity heuristics from past failures
+Before inventing complex laws, test Eq1 on projections:
+- Under right projection, many identities reduce to x = expression’s final variable.
+- Under left projection, many reduce to x = expression’s initial variable.
+If one projection validates Eq1 but makes Eq2 fail, FALSE.
+Also test constant-0 style tables, but verify universally.
+
+11. Single-variable caution
+If Eq1 after identification becomes x = T(x) only, it may yield idempotence/absorption but usually not cross-variable laws like x=y. Do not overgeneralize.
+
+12. Final bias correction
+- Prefer FALSE only with a verified counterexample.
+- Prefer TRUE only with an explicit rewrite of Eq2 using sound universal laws.
+- If a claimed law would be the only reason for TRUE, re-check it against the forbidden inference list.

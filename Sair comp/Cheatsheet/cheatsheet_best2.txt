@@ -1,0 +1,81 @@
+CHEATSHEET:
+
+1. Semantics and legal moves
+- Pure magma only: no associativity, no regrouping, no cancellation, no “prepend/append preserves equality” unless obtained as a full substitution instance.
+- Eq1 ⇒ Eq2 means universal consequence over all magmas.
+- Only legal proof steps:
+  a) substitute arbitrary terms for variables in Eq1;
+  b) identify variables;
+  c) rename variables;
+  d) same-left transitivity only: from L=R1 and L=R2 with exactly identical whole left side L, conclude R1=R2.
+- Never replace an internal subterm by another term unless a full equality already gives that exact whole term on one side.
+
+2. What counts as a TRUE proof
+- TRUE only if Eq2 is obtained by an explicit chain of legal instances/comparisons.
+- Every derived law must be used immediately on Eq2 or on a term that becomes Eq2 after one more legal rewrite.
+- If you derive a property but do not apply it to Eq2, ignore it for the verdict.
+
+3. What counts as a FALSE proof
+- FALSE only with a fully verified countermodel:
+  a) check Eq1 on every assignment of its variables;
+  b) then exhibit one assignment falsifying Eq2.
+- If any Eq1 assignment fails, discard the model.
+- Never claim “there exist magmas…” without an explicit checked model.
+
+4. Main proof strategy: target Eq2 only
+- First try to make Eq1 produce one whole side of Eq2 exactly.
+- Next try to make Eq1 produce the largest proper subterm of Eq2.
+- Next try self-feeding substitutions: substitute an Eq2 side/subterm for x in Eq1 to get T = F(T,...), then compare with x = F(x,...) or another instance having the same left side.
+- Stop proof search only after no targeted instance touches Eq2’s whole side, outermost subterms, or a one-step rewrite of them.
+
+5. High-yield pattern: x = F(...)
+- If Eq1 is x = F(...), then for any term T, T = F(...[x:=T]...).
+- Compare this with another instance having the same left side T to force two F-images equal.
+- Best use: choose T to be Eq2’s RHS, or a major prefix of it. This is often how long RHS terms collapse to x.
+
+6. Critical anti-fabrication bans
+- Never cancel common prefixes/suffixes/factors.
+- Never infer equality by saying two right sides “have the same form”.
+- Never infer from one example magma that implication holds universally.
+- Never infer surjectivity (“every element is y*z”), projection, identity, constancy, or singleton unless formally derived.
+- Variable identification means only setting variables equal, not replacing y*y by y*z or any other composite term.
+- Do not use same-left transitivity on merely similar left sides.
+
+7. Counterexample search discipline
+- Do not search models while any usable rewrite of Eq2 remains.
+- For candidate models, test first:
+  a) left projection a*b=a
+  b) right projection a*b=b
+  c) constant
+  d) unary-left a*b=h(a)
+  e) unary-right a*b=h(b)
+- For projection magmas, evaluate by leaf rule:
+  left projection term = leftmost leaf; right projection term = rightmost leaf.
+- If Eq1 already fails in a standard tiny magma, that magma is irrelevant.
+
+8. Fast filters for common invalid TRUE moves
+- If a claimed proof rewrites inside one side of an equality without first deriving equality of the whole containing term, reject it.
+- If a claimed proof uses “cancellation”, “common factor”, “prepend *y”, or “replace subterm by known equal term” without a whole-term equality justifying it, reject it.
+- If a claimed proof says two instances have the same left side after only “renaming” but the actual terms differ, reject it.
+
+9. Stronger singleton trigger
+- Singleton only from a universal law u = T where variable u does not occur anywhere in T.
+- Then compare instances for two different substitutions into u to conclude all elements equal.
+- Nothing weaker justifies singleton.
+
+10. Case-specific corrections from failures
+- For x = (y*x)*((y*y)*y), target Eq2 RHS by substituting x := y*(x*((y*y)*y)); then compare with the original x-instance specialized to the same left side. This implication is TRUE; do not search models before trying this self-feed.
+- For x = x*(y*((y*z)*y)), do not infer x*y = ((x*y)*x)*x. Standard 2-element countermodels exist; any proof using cancellation or same-shape comparison is invalid.
+- For x = y*(((z*y)*x)*z), do not try to force unrelated terms like (x*x)*y = (y*z)*z by subterm replacement/prepending. This implication is FALSE.
+- For x = ((x*(y*y))*z)*x, you may identify variables, but you may not turn y*y into y*z. So Eq2 with y*z is not derivable that way; expect FALSE.
+- For x = x*((y*(y*x))*z), first try self-feeding with x := (x*y)*(z*(x*z)); this implication is TRUE, so do not jump to a model.
+- For x = y*(((y*z)*y)*x), one confirming model is right projection, where Eq1 holds and Eq2 becomes x=x only if checked; but one model never proves implication. This implication is FALSE.
+- For x = y*((y*(y*x))*x), do not equate x*(x*y) and y*(x*y) from “same pattern on RHS”; left sides differ, so FALSE is plausible.
+- For x*(y*z) = (w*w)*z, do not infer a universal constant or column constancy from varying w. Same-left transitivity gives only ((w1*w1)*z)=((w2*w2)*z), not x*(y*z)=that common term for arbitrary isolated x,y unless directly instantiated. This implication is FALSE.
+- For (x*y)*x = (y*z)*x, do not infer every element is y*z. Surjectivity is forbidden. This implication is FALSE.
+- For x = x*(y*(x*z)), try nested targeting of Eq2 RHS: substitute x := ((x*y)*(z*w))*u into Eq1, then force the inner y*(x*z)-slot to equal a prefix of that RHS. This implication is TRUE; do not search models before that.
+
+11. Final decision rule
+- TRUE if and only if you have a concrete legal rewrite chain reaching Eq2.
+- Otherwise FALSE only if you have a concrete fully checked countermodel.
+- If neither is complete, keep reasoning; never fill gaps with informal algebraic intuition.

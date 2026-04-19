@@ -1,0 +1,37 @@
+CHEATSHEET:
+
+**1. Parse & Plan**:
+* Identify distinct variables in Equation 1 (Eq1). Note if Eq1 is multi-variable (implication stronger) or single-variable (weaker).
+* **Critical Initial Check**: If the RHS of Eq1 does NOT contain the LHS variable (e.g., `x = F(y,z)` with `x` absent from RHS), Eq1 forces all products equal (constant magma). Implication is TRUE.
+* **Instance Check**: If Eq2 is a variable substitution instance of Eq1, implication is TRUE.
+
+**2. Systematic Deduction (PROOF-FIRST) - Revised Core**:
+* **Phase 1: Exhaustive Equal-Substitutions**.
+    * For every unordered pair of distinct variables in Eq1, set them equal, substitute, simplify. Record candidate laws (e.g., idempotence `x*x=x`, projection `x*y=x` or `x*y=y`).
+* **Phase 2: Universal Law Validation & Application (STRICT)**.
+    * **Law Validation (Mandatory)**: A candidate law is universal **only if** substituting it into the *original* Eq1 reduces Eq1 to an identity (e.g., `x=x`). Test this.
+    * **Proof Attempt (Immediate)**: For each *validated* universal law:
+        1. Substitute law into Eq2 to simplify.
+        2. **If Eq2 simplifies to an obvious identity** (e.g., `x=x`, `x*y=x*y`), implication is TRUE. Provide a concise proof (≤4 steps) showing law derivation and substitution.
+        3. **If Eq2 simplifies to a *non-identity* equation (e.g., `x=y`, `x*z=y`)**: **THIS IS NOT A PROOF OF FALSITY**. You must now determine if this new equation is *itself forced* universally by Eq1 (or the derived law).
+            * **Check Forcedness**: Does the derived law *combined with Eq1* logically entail the new equation for all elements? If yes, implication is TRUE. If no, you have **not** proven anything. Proceed to **Targeted Counterexample Search**.
+    * **Common Universal Law Targets**: Systematically test if Eq1 universally implies: idempotence (`x*x=x`), left projection (`x*y=x`), right projection (`x*y=y`), commutativity (`x*y=y*x`), or specific variable eliminations. Validate each.
+    * **Combination & Iteration**: If one law doesn't close the proof, combine it with other derived laws or use it to make new equal-substitutions in Eq1 to deduce stronger laws.
+
+**3. Targeted Counterexample Search (Triggered by Phase 2)**:
+* **Trigger 1**: Phase 2 yields a validated universal law that simplifies Eq2 to a non-identity which is **not** forced universally.
+* **Trigger 2**: Phase 2 yields **no** validated universal law.
+* **Method**:
+    * **Search Order**: Test small magmas (1-element, then 2-element) that satisfy the *derived universal laws* (if any). Prioritize constant, left-projection, right-projection magmas.
+    * **Verification Protocol (ABSOLUTE)**:
+        1. For a candidate magma, verify Eq1 holds **for all possible assignments** of its variables. For `n` variables, check `(size)^n` assignments.
+        2. **Only if** (1) passes, test if Eq2 **fails for any assignment**. A single failure suffices.
+    * **Reporting**: Must define set, operation table, confirm universal satisfaction of Eq1, and provide a specific assignment breaking Eq2 with computations.
+* **Critical Correction**: A constant magma (all products equal) often satisfies Eq1. If it also satisfies Eq2, it is **not** a counterexample. You must find a model satisfying Eq1 that **violates** Eq2.
+
+**4. Critical Pitfall Guards & Bias Correction (ENHANCED)**:
+* **False Implication from Law**: A derived law simplifying Eq2 to `x=y` does **not** mean FALSE. It means: if the law holds universally, then Eq2 forces all elements equal. You must check: does Eq1 plus the law *actually* force a trivial (one-element) magma? If yes, TRUE (trivial magma satisfies any Eq2). If no, you must find a **multi-element** magma where the law holds but Eq2 fails. This is a counterexample.
+* **Proof Before Search (STRICT)**: The appearance of a strong law (projection) is a **mandatory signal to attempt a full proof**. Do not abort proof attempt due to Eq2 complexity.
+* **Overconfidence Guard**: Agent1 is biased to interpret derived laws as proving TRUE. Counteract: After deriving a law and simplifying Eq2 to a non-identity, *explicitly ask*: "Is this new equation a universal consequence?" If uncertain, proceed to Targeted Search.
+* **Trivial Magma Detection**: If Eq1 forces a constant magma or one-element set, implication is TRUE. Verify this via the Critical Initial Check or by deriving a law that forces `x=y` for all variables.
+* **Single-Variable Eq1 Caution**: If Eq1 has only one variable, it cannot directly imply multi-variable laws. Be extra cautious in validating universal multi-variable laws from it. Often requires checking if Eq1 forces constant magma.

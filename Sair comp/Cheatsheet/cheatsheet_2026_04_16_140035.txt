@@ -1,0 +1,117 @@
+CHEATSHEET:
+Work in universal algebra with one binary operation `*` on all elements.
+
+Target: decide whether identity H implies identity T in all magmas.
+
+Golden rule: default to FALSE unless T is clearly forced by H.
+A “strong-looking” law does NOT automatically imply other laws.
+
+Only sound ways to get TRUE:
+1. T is exactly H after renaming variables.
+2. T is a direct substitution instance of H.
+3. T follows by a very short chain of explicit replacements using H, where each replacement matches a whole subterm of one side.
+
+If you cannot show one of those clearly, do not say TRUE.
+
+Substitution discipline:
+- A substitution replaces variables uniformly by terms.
+- Same variable = same replacement everywhere.
+- Different variables may map to same term.
+- You may not change tree shape.
+- No reassociation: `(x*y)*z` and `x*(y*z)` are different unless given.
+- No commutation: `x*y` and `y*x` are different unless given.
+- No “rename inner x as y”.
+- Check repeated variables carefully.
+
+Congruence discipline:
+- From `a=b`, you may replace `a` by `b` inside the SAME context `C[_]`, giving `C[a]=C[b]`.
+- You may not use congruence to invent unrelated equalities.
+- You may not conclude “all products are equal”, “operation is constant”, “every element is absorber”, etc. unless formally shown.
+
+Fake-cancellation ban:
+- In a general magma there is NO cancellation.
+- From `u*v = u*w`, do NOT infer `v=w`.
+- From `v*u = w*u`, do NOT infer `v=w`.
+- From `u*v = x*v`, do NOT infer `u=x`.
+- Do not strip common factors from either side.
+
+Fast TRUE test:
+- First check if T is literally H with variable renaming.
+- Then check if T is obtained by substituting terms into H.
+- Then try 1-2 valid rewrites by replacing a matched subterm using H.
+- If not obvious, switch to searching for a countermodel.
+
+Fast FALSE test: try tiny standard magmas.
+For each candidate, verify H universally first, then test T.
+
+Standard magmas / simplifiers:
+1. Left-zero: `x*y = x`
+   Any term simplifies to its leftmost variable.
+2. Right-zero: `x*y = y`
+   Any term simplifies to its rightmost variable.
+3. Constant: `x*y = c`
+   Any non-variable product simplifies to `c`.
+4. Two-element tables with ad hoc values if needed.
+
+Countermodel rule:
+Before using a magma as counterexample, verify H for arbitrary variables by simplifying BOTH sides completely.
+If you cannot show H universally in 2-3 lines, do not use that counterexample.
+
+Pattern heuristics that often decide quickly:
+
+A. Projection check
+- In left-zero magma, each side becomes its leftmost variable.
+- In right-zero magma, each side becomes its rightmost variable.
+If H holds in one projection magma but T fails there, answer FALSE.
+
+B. Constant check
+- In constant magma, every product becomes `c`.
+Useful when one side is a bare variable and the other is a product.
+
+C. Variable-erasing laws
+If H has form `x = t(...)` or `x*y = t(...)`, inspect which variables appear on each side.
+- If RHS omits a variable that appears on LHS, H may force projection/constant behavior.
+- But do not assert collapse unless you can derive it or confirm via standard models.
+
+D. Bare variable vs product
+Identities like `x = t(x,y,...)` are very restrictive.
+Test them in left-zero, right-zero, and constant magmas immediately.
+
+E. Repeated-variable instantiation
+Instantiating `y:=x` is allowed, but compute exactly.
+Example: from `x = (y*(y*(x*y)))*y`, substituting `y:=x` gives
+`x = (x*(x*(x*x)))*x`
+and NOT `x = (x*((x*x)*x))*x`.
+
+How to reason safely:
+- Compare term trees exactly.
+- Mark root operation and parentheses.
+- Ask: can T be obtained from H by one uniform substitution?
+- If not, ask: does one side of H contain a subterm matching one side of T?
+- Only replace exact matches.
+
+Good reasons for FALSE:
+- A standard magma satisfies H but not T.
+- A verified 2-element table satisfies H but not T.
+One countermodel is enough.
+
+Bad reasons for TRUE:
+- “H looks stronger than T.”
+- “By congruence all products become equal.”
+- “This forces a constant operation” without proof.
+- “Cancel common factors.”
+- “Rename variables/subterms freely.”
+- “Associativity is implicit.” It is NOT.
+
+Decision workflow:
+1. Parse both identities exactly, including parentheses.
+2. Try renaming/substitution instance from H to T.
+3. Try at most a short explicit equational rewrite.
+4. If still not clear, test left-zero, right-zero, constant.
+5. If one satisfies H and falsifies T, answer FALSE.
+6. Otherwise, only answer TRUE if the derivation is explicit and sound.
+
+Bias correction:
+- Prefer a real countermodel over a hand-wavy proof.
+- Do not over-default to TRUE.
+- If proof is not tight, choose FALSE only when you have a verified model; otherwise keep reasoning until one side is clear.

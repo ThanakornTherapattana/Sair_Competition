@@ -1,0 +1,97 @@
+CHEATSHEET:
+
+1. Core legality
+- Work in pure magma syntax only. No associativity, regrouping, cancellation, congruence on subterms, prefix/suffix preservation, or “replace equals by equals inside a larger term”.
+- Allowed moves only:
+  a) full substitution of terms for variables in Eq1 or already-derived whole-term equalities;
+  b) variable identification;
+  c) variable renaming;
+  d) same-left transitivity only: from L=R1 and L=R2 with exactly identical whole left term L, conclude R1=R2.
+- Never claim two terms are equal because they “match shape”, “collapse”, or are “the same pattern”.
+
+2. Decisive proof criterion
+- TRUE only if you produce Eq2 itself or a whole-term equality that immediately gives Eq2 by one legal same-left comparison.
+- A derived property is useful only if it directly rewrites one side of Eq2, or creates Eq2’s RHS/LHS as the right side of an equality whose left side is exactly the other side of Eq2.
+- If a derived law does not touch Eq2’s whole sides or their outermost constructors, ignore it.
+
+3. Decisive FALSE criterion
+- FALSE only by an explicit countermodel with:
+  a) Eq1 checked for all assignments of all its variables;
+  b) one assignment falsifying Eq2.
+- Checking Eq1 on one assignment is irrelevant.
+- If the proposed magma makes Eq1 reduce to x=y, x=z, etc., then Eq1 usually fails universally unless the magma is singleton; verify all assignments.
+
+4. Search order: simplify Eq2 first, model search last
+- Do not search models while any targeted Eq2 rewrite remains.
+- Mandatory order:
+  a) try to make Eq1’s left side equal Eq2’s left side;
+  b) try to make Eq1’s right side equal Eq2’s right side;
+  c) try to make one Eq2 side the left side of an Eq1 instance, then compare with another instance having that exact same left side;
+  d) only then consider models.
+
+5. High-yield pattern for x = F(...)
+- If Eq1 is x = F(...x...), then for any term T, derive T = F(...T...).
+- Best choice: T := Eq2’s RHS, or the largest proper subterm/prefix of Eq2’s RHS.
+- Then seek a second instance with the same left side T whose right side is simpler or exactly Eq2’s other side.
+- This is the main source of TRUE results for long RHS targets.
+
+6. High-yield pattern for x*y = G(...)
+- If Eq1 has left side x*y, first target Eq2’s left side if it is also binary: set x,y so Eq1’s left becomes exactly Eq2’s left.
+- Then generate multiple instances with that same left side to force equal right sides.
+- In particular, for x*y = y*((x*y)*z), use left side x*x when Eq2 starts with x*x. This family often forces x*x to many RHS forms; do not jump to models.
+
+7. Same-left discipline
+- Same-left transitivity requires character-for-character identical whole left terms after substitution.
+- “Both are instances of the same schema” is not enough.
+- You may not compare x with T unless you explicitly derived x=... and T=... with the same left side, or one of them is literally the same term after substitution.
+- Never use same-left transitivity to turn a tautology T=T into x=T.
+
+8. No internal rewriting
+- Full-substitution only. You cannot substitute into just one subterm of a previously derived equation unless you re-instantiate the whole equation.
+- You cannot “replace inner y by y*z”, “rename a subterm”, or turn y*y into y*z.
+- You cannot derive Eq2 by first getting A=B and then rewriting inside A or B.
+
+9. Anti-fabrication on strong properties
+- Do not infer constant magma, projection, singleton, surjectivity, identities, or absorption unless formally forced.
+- Especially:
+  a) From x*x = H(y,z,w,u), do not conclude all products are constant.
+  b) From x*(y*z)=K(w,z), do not conclude independence from x,y.
+  c) From (x*y)*x=(y*z)*x, do not conclude every element is y*z.
+- Singleton trigger remains strict: only from a law u = T where u does not occur in T.
+
+10. Countermodel discipline
+- Tiny models to test first only after proof search is exhausted:
+  a) left projection a*b=a
+  b) right projection a*b=b
+  c) constant
+  d) unary-left a*b=h(a)
+  e) unary-right a*b=h(b)
+- Evaluate projection magmas by leaf rule: left projection = leftmost leaf, right projection = rightmost leaf.
+- Reject any candidate immediately if Eq1 fails on even one assignment.
+
+11. Failure-specific corrections to preserve
+- For x = (y*x)*(z*(y*w)), target T := (y*(x*(x*y)))*y. This implication is TRUE; do not search models first.
+- For x*y = y*((x*y)*z), both
+  x*x = ((y*x)*z)*z
+  and
+  x*x = y*(y*(y*y))
+  are TRUE targets from same-left instantiation on x*x. Do not use right-projection as a countermodel: Eq1 then becomes x*y=y*z, not universal.
+- For x = y*(x*(z*(x*z))), target ((y*y)*x)*(y*y). This implication is TRUE; right projection is not a valid countermodel because Eq1 fails universally.
+- For x = ((y*(y*x))*z)*y, target x*((y*(z*z))*y). This implication is TRUE; left projection does not satisfy Eq1 universally.
+- For x = y*((z*(z*x))*y), target (x*((x*y)*y))*x. This implication is TRUE; any countermodel must satisfy Eq1 on all assignments.
+
+12. Failure-specific bans on common false TRUEs
+- For x = (y*x)*(x*(x*z)), do not claim Eq2 x=(x*(y*z))*(w*w) by substituting Eq2’s RHS for x and then handwaving a second same-left instance. This implication is FALSE unless an exact second instance is written.
+- For x*x = ((y*z)*w)*u, do not infer constancy. Expect FALSE unless Eq2 is reached explicitly.
+- For x = (x*(y*x))*(y*z), do not claim x=(((x*y)*z)*y)*x by “pattern”. FALSE is plausible.
+- For x*x = (y*(x*y))*y, do not derive x*y = z*(z*(y*y)) by any internal replacement. FALSE.
+- For x = ((x*y)*(y*z))*w, do not derive x = x*(x*(y*(x*y))). FALSE.
+- For x = ((x*(y*y))*z)*x, you may identify y=z only to get y*y from y=z, never the reverse. So target with y*z is not derivable; FALSE.
+- For x*(y*x) = (z*w)*u and for x*(x*y)=(z*y)*w or =(z*y)*w-like laws, do not infer Eq2 by “symmetry” or “swap roles”. FALSE unless exact same-left instances exist.
+- For x = y*((y*(y*x))*x), do not force arbitrary RHS ((y*z)*z)*(w*x). FALSE.
+- For x = ((y*x)*y)*(z*z), do not accept a counterexample unless Eq1 is universal in that model; many ad hoc assignments are invalid.
+
+13. Stop rule
+- Stop with TRUE only on an explicit legal chain to Eq2.
+- Stop with FALSE only on a fully checked countermodel.
+- If neither is complete, continue targeted Eq2 simplification; do not fill gaps with intuition.

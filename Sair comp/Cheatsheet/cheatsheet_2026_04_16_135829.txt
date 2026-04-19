@@ -1,0 +1,190 @@
+# Implication Problems — LLM Cheatsheet
+
+## Goal
+Determine whether statements of the form **P ⇒ Q** are true, false, equivalent, or follow from given premises.
+
+---
+
+## 1) Core Meaning
+**Implication:**  
+- `P ⇒ Q` means: whenever `P` is true, `Q` must be true.
+- It is **false only when** `P = true` and `Q = false`.
+- Otherwise it is true.
+
+### Truth Table
+| P | Q | P ⇒ Q |
+|---|---|-------|
+| T | T | T |
+| T | F | F |
+| F | T | T |
+| F | F | T |
+
+---
+
+## 2) Key Rewrites
+Use these first.
+
+- `P ⇒ Q` ≡ `¬P ∨ Q`
+- `P ⇔ Q` ≡ `(P ⇒ Q) ∧ (Q ⇒ P)`
+- Contrapositive: `P ⇒ Q` ≡ `¬Q ⇒ ¬P`
+- Negation: `¬(P ⇒ Q)` ≡ `P ∧ ¬Q`
+
+### De Morgan
+- `¬(P ∧ Q)` ≡ `¬P ∨ ¬Q`
+- `¬(P ∨ Q)` ≡ `¬P ∧ ¬Q`
+
+---
+
+## 3) Valid Inference Rules
+Use only sound rules.
+
+- **Modus Ponens:** `P`, `P ⇒ Q` ⟹ `Q`
+- **Modus Tollens:** `¬Q`, `P ⇒ Q` ⟹ `¬P`
+- **Hypothetical Syllogism:** `P ⇒ Q`, `Q ⇒ R` ⟹ `P ⇒ R`
+- **Disjunctive Syllogism:** `P ∨ Q`, `¬P` ⟹ `Q`
+- **Conjunction:** `P`, `Q` ⟹ `P ∧ Q`
+- **Simplification:** `P ∧ Q` ⟹ `P`
+- **Addition:** `P` ⟹ `P ∨ Q`
+- **Resolution:** `(P ∨ Q)`, `(¬P ∨ R)` ⟹ `Q ∨ R`
+
+---
+
+## 4) Common Fallacies
+Do **not** use these.
+
+- **Affirming the consequent:**  
+  `P ⇒ Q`, `Q` ⟹ `P`  ❌
+- **Denying the antecedent:**  
+  `P ⇒ Q`, `¬P` ⟹ `¬Q` ❌
+- Confusing converse with contrapositive:
+  - Converse: `Q ⇒ P` (not equivalent in general)
+  - Contrapositive: `¬Q ⇒ ¬P` (equivalent)
+
+---
+
+## 5) How to Test an Implication
+### Method A: Direct truth condition
+To show `P ⇒ Q`:
+- Assume `P`
+- Derive `Q`
+
+### Method B: Contrapositive
+To show `P ⇒ Q`:
+- Assume `¬Q`
+- Derive `¬P`
+
+### Method C: Counterexample
+To disprove `P ⇒ Q`:
+- Find one case where `P` is true and `Q` is false
+
+### Method D: Rewrite
+Convert to `¬P ∨ Q` and simplify
+
+---
+
+## 6) Necessary vs Sufficient
+For `P ⇒ Q`:
+- `P` is **sufficient** for `Q`
+- `Q` is **necessary** for `P`
+
+Wording map:
+- “If P, then Q” → `P ⇒ Q`
+- “P only if Q” → `P ⇒ Q`
+- “P if Q” → `Q ⇒ P`
+- “P unless Q” → `¬Q ⇒ P` ≡ `P ∨ Q`
+- “Whenever P, Q” → `P ⇒ Q`
+- “Q provided that P” → `P ⇒ Q`
+
+---
+
+## 7) Quantified Implications
+### Universal
+`∀x (P(x) ⇒ Q(x))`
+- To disprove: find one `a` with `P(a)` true and `Q(a)` false
+- Equivalent: `∀x (¬P(x) ∨ Q(x))`
+
+### Existential
+`∃x (P(x) ⇒ Q(x))`
+- Often weak, since implication is true when `P(x)` is false
+- Rewrite carefully before reasoning
+
+### Negations
+- `¬∀x P(x)` ≡ `∃x ¬P(x)`
+- `¬∃x P(x)` ≡ `∀x ¬P(x)`
+
+---
+
+## 8) Set-Theoretic Interpretation
+`P(x) ⇒ Q(x)` means:
+- every element satisfying `P` also satisfies `Q`
+- set form: `P ⊆ Q`
+
+To disprove: find `x ∈ P` but `x ∉ Q`
+
+---
+
+## 9) Proof Strategy Templates
+### To prove implication
+1. State assumption `P`
+2. Use premises/definitions
+3. Derive `Q`
+4. Conclude `P ⇒ Q`
+
+### To prove biconditional
+1. Prove `P ⇒ Q`
+2. Prove `Q ⇒ P`
+
+### To disprove implication
+1. Search for edge cases
+2. Need `P` true, `Q` false
+3. One counterexample is enough
+
+---
+
+## 10) Algebra of Implication
+Useful equivalences:
+- `(P ⇒ Q)` ∧ `P` ≡ `P ∧ Q`
+- `(P ⇒ Q)` ∧ `¬Q` ≡ `¬P ∧ ¬Q`
+- `(P ⇒ Q)` ∧ `(P ⇒ R)` ≡ `P ⇒ (Q ∧ R)`
+- `(P ⇒ R)` ∧ `(Q ⇒ R)` ≡ `(P ∨ Q) ⇒ R`
+
+Not valid in general:
+- `(P ⇒ Q) ∧ (R ⇒ S)` ≡ `(P ∧ R) ⇒ (Q ∧ S)` only one-way reasoning may hold; check carefully
+
+---
+
+## 11) Fast Checklist
+When solving:
+1. Identify antecedent and consequent
+2. Rewrite ambiguous language
+3. Check for contrapositive opportunity
+4. Try `¬P ∨ Q`
+5. If disproving, seek `P=true, Q=false`
+6. Watch for converse/fallacy traps
+7. With quantifiers, instantiate carefully
+8. If sets, think subset/counterexample
+
+---
+
+## 12) Mini Examples
+- `x > 2 ⇒ x > 1` is true
+- `x > 2 ⇒ x = 3` is false; counterexample `x = 4`
+- “n is divisible by 4 ⇒ n is even” true
+- Contrapositive: “n not even ⇒ n not divisible by 4”
+
+---
+
+## 13) LLM Default Workflow
+For any implication task:
+1. Parse symbols and natural language exactly
+2. Rewrite into standard form
+3. Decide: prove, disprove, or compare
+4. Use:
+   - direct proof
+   - contrapositive
+   - truth table
+   - counterexample
+5. Explicitly state why conclusion follows or fails
+
+End rule:  
+**Implication fails only at `T ⇒ F`.**

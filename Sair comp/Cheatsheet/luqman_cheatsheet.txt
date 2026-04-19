@@ -1,0 +1,50 @@
+Definitions:
+- A magma is a set with a binary operation and NO assumed properties (no associativity, commutativity, identity, or cancellation).
+- “Implies” means: for every magma, if Equation 1 holds universally, then Equation 2 must also hold.
+
+Allowed inference rules (ONLY these):
+1. Substitution of variables
+2. Renaming of variables
+3. Congruence:
+   - From A = B, infer A * C = B * C
+   - From A = B, infer C * A = C * B
+
+STRICTLY FORBIDDEN:
+- Cancellation (from AC = BC infer A = B)
+- Reassociation (changing parentheses)
+- Commutativity
+- Treating any term as an identity element unless explicitly proven
+- Global rewriting inside nested expressions
+
+CRITICAL REWRITE RESTRICTION:
+- An equation A = B may ONLY be used via one-step congruence.
+- You may NOT replace a subterm inside a larger expression unless you explicitly show the congruence step.
+- You may NOT simplify E * T → T unless proven for ALL elements.
+- Do NOT treat equations as rewrite rules.
+
+Parentheses Rule:
+- Terms must remain EXACTLY parenthesized.
+- No implicit restructuring of expression trees.
+
+Method (MANDATORY):
+Use a step-by-step chain:
+Equation 1 ⇒ Step 1 ⇒ Step 2 ⇒ ... ⇒ Equation 2
+
+Each step must:
+- Show the exact transformation
+- State which rule is used
+- Preserve full parentheses
+
+Validation Phase (MANDATORY):
+After completing the derivation, check:
+- Did any step use a forbidden rule?
+- Did any step treat a term like an identity?
+- Did any step rewrite inside a context without explicit congruence?
+
+If YES to any → discard the proof and switch to counterexample search.
+
+Counterexample Protocol (if needed):
+- Construct a magma with 2–3 elements
+- Give full operation table
+- Verify Equation 1 holds
+- Show Equation 2 fails

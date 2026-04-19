@@ -1,0 +1,130 @@
+**Implication Problems — LLM Cheatsheet**
+
+## 1) Core meanings
+- **Implication**: `P → Q` means “if P, then Q”.
+- It is **false only when** `P = true` and `Q = false`.
+- Equivalent forms:
+  - `P → Q ≡ ¬P ∨ Q`
+  - Contrapositive: `P → Q ≡ ¬Q → ¬P`
+- **Not equivalent**:
+  - Converse: `Q → P`
+  - Inverse: `¬P → ¬Q`
+
+## 2) Truth table
+| P | Q | P → Q |
+|---|---|------|
+| T | T | T |
+| T | F | F |
+| F | T | T |
+| F | F | T |
+
+Shortcut:
+- Antecedent false => implication true
+- Consequent true => implication true
+
+## 3) Key inference rules
+- **Modus Ponens (MP)**: `P`, `P → Q` => `Q`
+- **Modus Tollens (MT)**: `¬Q`, `P → Q` => `¬P`
+- **Hypothetical Syllogism (HS)**: `P → Q`, `Q → R` => `P → R`
+- **Disjunctive Syllogism (DS)**: `P ∨ Q`, `¬P` => `Q`
+- **Conjunction**: `P`, `Q` => `P ∧ Q`
+- **Simplification**: `P ∧ Q` => `P`
+- **Addition**: `P` => `P ∨ Q`
+- **Resolution**: `P ∨ Q`, `¬P ∨ R` => `Q ∨ R`
+
+## 4) Useful equivalences
+- Double negation: `¬¬P ≡ P`
+- DeMorgan:
+  - `¬(P ∧ Q) ≡ ¬P ∨ ¬Q`
+  - `¬(P ∨ Q) ≡ ¬P ∧ ¬Q`
+- Biconditional:
+  - `P ↔ Q ≡ (P → Q) ∧ (Q → P)`
+- Distribution:
+  - `P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R)`
+  - `P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)`
+
+## 5) Strategy for solving implication questions
+### A. If asked whether an implication is true
+1. Rewrite `P → Q` as `¬P ∨ Q` if useful.
+2. Check only the critical case:
+   - Can `P` be true while `Q` is false?
+   - If yes => implication false
+   - If no => implication true
+
+### B. If asked to prove `P → Q`
+Use one of these:
+- **Direct proof**: Assume `P`, derive `Q`
+- **Contrapositive**: Assume `¬Q`, derive `¬P`
+- **Contradiction**: Assume `P` and `¬Q`, derive contradiction
+- **Case split**: If premises give alternatives
+
+### C. If given multiple premises
+1. List all premises symbolically
+2. Convert implications if needed
+3. Chain implications
+4. Use MP/MT first
+5. Watch for hidden contrapositives
+
+## 6) Common traps
+- Don’t confuse `P → Q` with `Q → P`
+- “Only if” means implication direction toward the condition:
+  - “P only if Q” => `P → Q`
+- “If” introduces antecedent:
+  - “Q if P” => `P → Q`
+- “P iff Q” => both directions
+- A true conclusion does **not** prove the antecedent
+  - `Q` and `P → Q` does **not** imply `P` (affirming the consequent)
+- `¬P` and `P → Q` does **not** imply `¬Q` (denying the antecedent)
+
+## 7) English-to-logic translation
+- “If P, then Q” => `P → Q`
+- “P implies Q” => `P → Q`
+- “P only if Q” => `P → Q`
+- “Q whenever P” => `P → Q`
+- “P is sufficient for Q” => `P → Q`
+- “Q is necessary for P” => `P → Q`
+
+## 8) Valid vs invalid patterns
+### Valid
+- `P → Q`, `P` => `Q`
+- `P → Q`, `¬Q` => `¬P`
+- `P → Q`, `Q → R` => `P → R`
+
+### Invalid
+- `P → Q`, `Q` => `P`
+- `P → Q`, `¬P` => `¬Q`
+
+## 9) Fast test for entailment
+To check whether premises entail conclusion:
+1. Assume all premises true
+2. Try to make conclusion false
+3. If possible => not entailed
+4. If impossible => entailed
+
+For implication conclusion `P → Q`:
+- Try `P = T`, `Q = F` while keeping premises true
+
+## 10) Minimal proof template
+- Goal: prove `P → Q`
+  1. Assume `P`
+  2. From premises and `P`, derive intermediate facts
+  3. Derive `Q`
+  4. Conclude `P → Q`
+
+- Goal: disprove `P → Q`
+  1. Find counterexample with `P = T`
+  2. And `Q = F`
+
+## 11) High-yield reminders
+- `P → Q` says nothing when `P` is false
+- Contrapositive is often easiest
+- For entailment, search for a countermodel
+- For symbolic simplification, replace arrows early if stuck
+
+## 12) Micro examples
+- `Raining → Wet`, `Raining` => `Wet` by MP
+- `Raining → Wet`, `¬Wet` => `¬Raining` by MT
+- `Human → Mortal`, `Greek → Human` => `Greek → Mortal` by HS
+
+Use this workflow:
+**translate -> identify target -> test critical case or assume antecedent -> apply MP/MT/HS -> check traps**

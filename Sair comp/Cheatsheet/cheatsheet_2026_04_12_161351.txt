@@ -1,0 +1,85 @@
+CHEATSHEET:
+
+1. Core semantics
+- Work in pure magma syntax only; no associativity, no regrouping, no cancellation.
+- Eq1 ⇒ Eq2 means: every magma satisfying Eq1 universally also satisfies Eq2 universally.
+- TRUE requires an explicit universal derivation that rewrites Eq2, or a valid singleton trigger.
+- FALSE requires a fully checked countermodel: Eq1 true for all assignments, Eq2 false for some assignment.
+
+2. Allowed derivations only
+- Legal moves:
+  a) substitute terms for variables in Eq1;
+  b) identify variables in Eq1;
+  c) same-left transitivity only: from L=A and L=B with exactly the same whole left side L, conclude A=B.
+- Never extract inner equalities from A=B.
+- Never replace a subterm by a fresh variable unless obtained as a full legal instance first.
+- Never infer projection/idempotence/commutativity/constancy/singleton unless formally derived.
+
+3. Usefulness gate: derived laws must attack Eq2
+- A derived law matters only if one side matches:
+  a) an entire side of Eq2, or
+  b) an actual subterm of Eq2, or
+  c) a term obtained from Eq2 by one prior valid rewrite.
+- If a law does not help rewrite Eq2, do not base the verdict on it.
+- If you derive a property, immediately try to simplify Eq2 with it before anything else.
+
+4. High-value proof patterns
+- If Eq1 has form x = F(...), then every instance gives x = F(...). Compare two such instances by same-left transitivity to force F(...)=F(...). Use this only if one F-instance is Eq2’s RHS or rewrites toward it.
+- If Eq1 has form T(...)=R(...), try substitutions making T exactly one side/subterm of Eq2.
+- If Eq1 defines a side shape of Eq2 (example: x*y = ...), compare two instances with the same left side to force equality between candidate rewrites of that Eq2 side.
+
+5. Singleton trigger: exact criterion only
+- Singleton is valid only if some universal identity u = T is derived where variable u does not occur in T at all.
+- Then substitute u:=T into itself if needed and conclude all elements equal.
+- Do NOT claim singleton from “arbitrary a,b give symmetric formulas”, from “depends weakly on variables”, or from vague surjectivity/projection talk.
+
+6. Strong anti-fabrication bans
+- Never say “all terms are equal”, “operation is constant”, or “singleton” just because one side has many variables or because Eq1 looks very strong.
+- Never infer from x = x*S or x = S*x that S is identity/projection/arbitrary.
+- Never infer from x*x = ... that all products are equal.
+- Never infer from x*(y*x) = (z*w)*u that arbitrary terms can be encoded on both sides.
+- Never treat parenthesis changes as simplification.
+
+7. Stop rule for proving TRUE
+- Before any model search, exhaust all targeted instantiations that make Eq1 touch:
+  a) the whole RHS/LHS of Eq2;
+  b) the outermost proper subterms of Eq2;
+  c) obvious self-similar terms inside Eq2 (repeated x, repeated y, etc.).
+- If a usable rewrite law exists, keep rewriting Eq2; do not switch to counterexamples.
+- Stop proof search only when no direct instance, no same-left comparison, and no derived law rewrites any part of Eq2.
+
+8. Targeted instantiation strategy
+- Prefer substitutions that turn Eq1’s nonvariable side into:
+  a) Eq2’s RHS exactly;
+  b) Eq2’s largest nontrivial subterm;
+  c) a term that after one more Eq1-instance becomes Eq2’s RHS.
+- For Eq2 of form x = T, first try to make Eq1 produce x = S where S is T or an outer subterm of T.
+- For Eq2 of form S = T, try to rewrite S toward T and T toward S; do not derive unrelated global behavior.
+
+9. Decision balance
+- Prefer TRUE if an explicit Eq2 rewrite chain is available.
+- Prefer FALSE only after the stop rule is met.
+- Do not reject a possible TRUE just because Eq2 is not a direct instance; same-left transitivity on Eq1-instances is often decisive.
+
+10. Counterexample search discipline
+- Search only after proof paths that touch Eq2 are exhausted.
+- First test tiny standard magmas:
+  a) left projection a*b=a
+  b) right projection a*b=b
+  c) constant a*b=c
+  d) unary-left a*b=h(a)
+  e) unary-right a*b=h(b)
+- For unary-left/right on 2 elements, verify compositions exactly; many identities collapse to h(h(x)) or h^k(x).
+
+11. Countermodel verification: no shortcuts
+- For a proposed magma, compute Eq1 on every assignment of its variables. If one assignment fails, discard it immediately.
+- Do not say “vacuously true” for universal identities over nonempty finite magmas.
+- For projection magmas: left projection term = leftmost leaf, right projection term = rightmost leaf. Use this to verify both Eq1 and Eq2 exactly.
+- If your own evaluation shows Eq2 actually holds on the chosen assignment, the model is not a counterexample.
+
+12. Failure-specific corrections
+- When Eq1 is x = ((x*y)*(x*z))*w, test y:=x, z:=x first; this gives x = ((x*(x*x))*x)*w, which directly matches Eq2 after renaming w→y. So do not search models there.
+- When Eq1 is x = (y*(y*z))*x, instantiate x:=(((x*y)*x)*x), y:=x, z:=y to get (((x*y)*x)*x) = (x*(x*y))*(((x*y)*x)*x); then apply Eq1 again with outer x-variable equal to x and y,z chosen so y*(y*z)=((x*(x*y))) to obtain x = (((x*y)*x)*x)*x. Always look for “make left factor of *x equal the prefix of Eq2 RHS”.
+- When Eq1 is x = ((y*x)*(y*z))*y, compare the original instance with the instance having x:=((y*z)*(y*w))*u and y:=u. Both have left side ((y*z)*(y*w))*u, forcing that term = x; hence Eq2 is TRUE. So if Eq1 is x=F(y,x,z,y-like) and Eq2 asks x=F(...), try plugging Eq2-RHS into x and matching the outer repeated variable.
+- Never use same-left transitivity with merely “similar” left sides, and never conclude equality after substituting inside only one side.
+- Never claim FALSE from a counterexample candidate until Eq1 has been fully checked; several past failures came from models where Eq1 itself was false.

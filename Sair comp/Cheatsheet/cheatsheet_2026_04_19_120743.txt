@@ -1,0 +1,95 @@
+CHEATSHEET:
+Default FALSE. Implications are rare. Use a tiny counterexample first.
+
+FAILURE PATTERNS TO AVOID
+- Over-TRUE bias: many wrong TRUEs came from inventing strong structure (singleton / projection / unary / constant) without proof.
+- Illegal counterexample use: to refute implication, your model must satisfy Eq1 for ALL variable values, not just one assignment.
+- Fake algebra: never “cancel”, reassociate, commute, or replace inner subterms unless that law is part of the chosen test magma.
+- Overfitting to unary-right/left: Eq1 often allows left/right projection or constant without forcing a unique form.
+- If a simple standard magma satisfies Eq1, do NOT claim TRUE unless Eq2 is also automatic there.
+
+FAST TRUE RULES
+1) Singleton-forcing by missing variable
+- x = T(no x)  -> TRUE
+- More generally, a variable appears on one side of Eq1 but nowhere on the other side -> usually singleton -> TRUE.
+Examples:
+- x = term(no x)
+- x*y = term(no y) only means “depends only on x”, NOT singleton.
+- x = term with no x is the strong one.
+
+2) Direct dependence collapse
+- Eq1: x*y = T(no y)  -> operation has form a*b=g(a).
+- Eq1: x*y = T(no x)  -> operation has form a*b=h(b).
+- Eq1: (x*y)*z = term(no x,z, depends only on y) -> often test unary-left.
+- Eq1: x*(y*z) = term(no x,z, depends only on y) -> often test unary-right.
+If Eq2 becomes immediate under that forced form, TRUE; otherwise keep searching.
+
+3) Obvious standard form forced by Eq1
+- x = x*T(anything) often suggests left projection a*b=a.
+- x = T(anything)*x often suggests right projection a*b=b.
+But “suggests” is not “forces”: verify Eq2 in the standard form and also try to refute with another standard form.
+
+FAST FALSE STRATEGY: TEST THESE MODELS IN ORDER
+A. Left projection: a*b=a
+Reductions:
+- x*y=x
+- (u*v)*w=u
+- u*(v*w)=u
+
+B. Right projection: a*b=b
+Reductions:
+- x*y=y
+- (u*v)*w=w
+- u*(v*w)=w
+
+C. Constant magma: a*b=c
+- Any term containing * becomes c.
+- So term=term usually true; bare variable = complex term usually false unless singleton.
+
+D. Unary-left: a*b=g(a)
+Reductions:
+- a*(b*c)=g(a)
+- (a*b)*c=g(g(a))
+
+E. Unary-right: a*b=h(b)
+Reductions:
+- a*(b*c)=h(h(c))
+- (a*b)*c=h(c)
+
+F. 3-cycle unary models (very useful)
+Use a*b=g(a) or a*b=h(b) on {0,1,2} with g^3=id but g≠id (same for h).
+Then:
+- g^2≠id, g^4=g, etc.
+Great for killing false TRUE claims.
+
+G. XOR / + mod 2 on {0,1}
+Useful when variables repeat symmetrically.
+Inside this model only:
+- t*t=0
+- associativity/commutativity hold
+
+PATTERN LIBRARY
+- x = T(no x) -> TRUE
+- x*y = T(no y) -> try unary-left
+- x*y = T(no x) -> try unary-right
+- x = x*T -> test left projection first
+- x = T*x -> test right projection first
+- x*x = T(many vars) -> test constant / projections / unary models
+- (x*y)*z = x -> left projection works
+- (x*y)*z = z -> right projection works
+- x*(y*z)=x -> left projection works
+- x*(y*z)=z -> right projection works
+- x = A*x or x = x*A often means some element acts like identity on a subset only; do NOT globalize.
+
+DECISION RULE
+1) Check missing-variable singleton rule. If yes -> TRUE.
+2) Otherwise test: left projection, right projection, constant, unary-left, unary-right, 3-cycle unary, XOR.
+3) If one test model satisfies Eq1 and fails Eq2 -> FALSE.
+4) Say TRUE only if Eq1 clearly forces singleton or a clearly forced simple form making Eq2 automatic.
+
+FORBIDDEN
+- No cancellation.
+- No reassociation/commutativity unless inside a chosen model that has it.
+- No “Eq1 forces projection/constant/unary” from vibes.
+- No counterexample from one lucky assignment.
+- No long abstract derivations when a 2- or 3-element model can decide it.

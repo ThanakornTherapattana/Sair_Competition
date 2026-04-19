@@ -1,0 +1,103 @@
+CHEATSHEET:
+Default: answer FALSE unless Eq1 has a very strong forcing pattern. Most implications fail.
+
+1) FIRST LOOK FOR EASY TRUE PATTERNS
+- If Eq1 is x = T and x does NOT occur in T: singleton only ⇒ TRUE.
+- More generally, if some variable appears on one side of Eq1 but nowhere on the other side, Eq1 forces all elements equal ⇒ TRUE.
+- If Eq1 clearly forces a standard operation, test Eq2 under it:
+  - left projection: a*b=a
+  - right projection: a*b=b
+  - constant: a*b=c
+  If Eq2 holds there, likely TRUE; if not, FALSE via counterexample.
+
+2) FAST FALSE STRATEGY: TEST SIMPLE MAGMAS
+Try these first.
+
+A. Left projection a*b=a
+Useful when Eq1 keeps returning the leftmost outer variable.
+Quick reductions:
+- x*y = x
+- (u*v)=u
+- u*(v*w)=u
+- (u*v)*w=u
+
+B. Right projection a*b=b
+Useful when Eq1 keeps returning the rightmost outer variable.
+Quick reductions:
+- x*y = y
+- (u*v)=v
+- u*(v*w)=w
+- (u*v)*w=w
+
+C. Constant magma a*b=c
+Then every term with * becomes c.
+So:
+- identities of form term1 = term2 usually hold
+- identities with a bare variable like x = complex_term usually fail unless singleton
+
+D. Unary-right form a*b=h(b)
+Then value depends only on right input.
+Useful when Eq1 has same outer left factor shape and seems independent of left variable.
+Compute:
+- a*(b*c)=h(h(c))
+- (a*b)*c=h(c)
+Special case h=id gives right projection.
+
+E. Unary-left form a*b=g(a)
+Then value depends only on left input.
+Compute:
+- a*(b*c)=g(a)
+- (a*b)*c=g(g(a))
+Special case g=id gives left projection.
+
+F. XOR / addition mod 2 on {0,1}
+Useful for balanced repeated-variable equations.
+Facts:
+- t*t=0
+- t*0=t, 0*t=t
+- associativity/commutativity are valid ONLY inside this chosen model, not generally
+
+3) STRONG HEURISTICS FROM Eq1
+- RHS ignores one input of the outermost * repeatedly ⇒ projection/unary form likely.
+- Eq1 says x*y = term not using z (or not using x, etc.): often one argument is irrelevant.
+- Eq1 says x*x = huge term with many unrelated vars: all such huge terms collapse to one value; often easy FALSE by projection or constant magma.
+- Eq1 of form x = T*x or x = x*T:
+  this only says T acts like a left/right identity on values produced there; do NOT assume global identity.
+- Eq1 of form x*y = same term with y preserved at far right/left:
+  test right/left projection before anything else.
+
+4) FORBIDDEN MOVES
+Never do any of these unless they are true in the specific counterexample magma you chose:
+- cancellation
+- reassociation
+- commutativity
+- introducing an identity element
+- “therefore every element is reachable/arbitrary”
+- replacing a subterm deep inside another term unless justified by exact substitution/congruence
+- concluding singleton from “looks very restrictive”
+
+5) BIG FAILURE WARNINGS
+- Do NOT prove TRUE just because derivation stalled.
+- Do NOT trust fancy claims like “forces bijection/surjection/quasigroup/permutation” unless immediate and obvious.
+- Do NOT infer projection/constant from one suggestive instance.
+- If Eq1 can be satisfied by left projection, right projection, unary-left, unary-right, or constant magma, then implication is usually FALSE unless Eq2 also holds in that same model.
+
+6) MINIMAL DECISION RULE
+- If Eq1 has a missing-variable pattern ⇒ TRUE.
+- Else test: left projection, right projection, constant, unary-right, unary-left, XOR.
+- If one model satisfies Eq1 and fails Eq2 ⇒ FALSE.
+- Only say TRUE when Eq1 obviously forces singleton, or obviously forces a standard form under which Eq2 is immediate.
+
+7) TINY PATTERN LIBRARY
+- x = T(no x) ⇒ singleton ⇒ TRUE
+- x*y = T(no x) ⇒ try unary-right a*b=h(b)
+- x*y = T(no y) ⇒ try unary-left a*b=g(a)
+- x = T*x ⇒ try right projection first
+- x = x*T ⇒ try left projection first
+- x*x = T(many vars) ⇒ try left/right projection or constant for FALSE
+- (x*y)*z = x or x*(y*z)=x ⇒ left projection often works
+- (x*y)*z = z or x*(y*z)=z ⇒ right projection often works
+
+8) BIAS
+When unsure, prefer a small counterexample search over abstract derivation.
+Implications are rare.

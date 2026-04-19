@@ -1,0 +1,190 @@
+
+    Equation1:x = (((x * y) * x) * y) * y|Equation2:x = (((x * y) * y) * y) * z
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = x * (y * (z * y))|Equation2:x = (((x * y) * z) * x) * y
+    Output:False|Expected:True|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: FALSE
+
+    ====================================================================
+    
+
+    Equation1:x = y * ((z * w) * (x * x))|Equation2:x = (y * ((z * w) * z)) * x
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = y * (z * ((w * x) * w))|Equation2:x = (y * z) * (w * (u * w))
+    Output:False|Expected:True|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: FALSE
+
+    ====================================================================
+    
+
+    Equation1:x = ((x * y) * z) * (w * y)|Equation2:x = (x * (x * (y * x))) * x
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = (y * ((x * z) * z)) * x|Equation2:x = (x * (y * z)) * (w * x)
+    Output:False|Expected:True|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: FALSE
+
+    ====================================================================
+    
+
+    Equation1:x = (x * ((x * y) * y)) * y|Equation2:x * y = ((x * z) * x) * w
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = ((x * y) * z) * (z * w)|Equation2:x = x * (y * ((z * y) * w))
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = y * ((x * (x * y)) * y)|Equation2:x * y = z * (y * (z * w))
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x * x = y * (x * (z * w))|Equation2:x * x = y * ((x * x) * z)
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = x * ((y * z) * (w * w))|Equation2:(x * y) * x = (x * z) * y
+    Output:False|Expected:True|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: FALSE
+
+    ====================================================================
+    
+
+    Equation1:x = (y * y) * ((z * x) * x)|Equation2:x * y = (y * (z * x)) * y
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = (x * y) * (x * (y * z))|Equation2:x = (x * y) * (x * (z * y))
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = y * ((z * x) * (x * x))|Equation2:x * y = (y * (y * x)) * y
+    Output:False|Expected:True|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: FALSE
+
+    ====================================================================
+    
+
+    Equation1:x * x = y * ((y * z) * w)|Equation2:x * x = y * ((x * x) * x)
+    Output:False|Expected:True|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: FALSE
+
+    ====================================================================
+    
+
+    Equation1:x * x = y * (x * (x * z))|Equation2:x * x = ((y * y) * y) * x
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x * x = y * ((z * z) * x)|Equation2:x * y = z * (w * (z * y))
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x * y = (x * (x * y)) * z|Equation2:x * y = x * (z * (y * y))
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    
+
+    Equation1:x = y * ((x * (z * y)) * x)|Equation2:x = y * (x * (y * (y * x)))
+    Output:True|Expected:False|Result:Incorrect
+
+    Answer from Agent1:
+    
+VERDICT: TRUE
+
+    ====================================================================
+    

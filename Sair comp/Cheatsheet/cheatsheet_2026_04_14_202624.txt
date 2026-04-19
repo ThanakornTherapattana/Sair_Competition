@@ -1,0 +1,313 @@
+**Implication Problems — LLM Cheatsheet**
+
+Use this to solve logic questions involving **implication**, **equivalence**, and **consequence**.
+
+---
+
+## 1) Core meanings
+
+### Implication
+- `P → Q` means: **if P, then Q**
+- False **only when** `P = true` and `Q = false`
+- Equivalent forms:
+  - `P → Q ≡ ¬P ∨ Q`
+  - Contrapositive: `P → Q ≡ ¬Q → ¬P`
+
+### Converse / Inverse / Contrapositive
+Given `P → Q`:
+- Converse: `Q → P` (**not equivalent** in general)
+- Inverse: `¬P → ¬Q` (**not equivalent** in general)
+- Contrapositive: `¬Q → ¬P` (**equivalent**)
+
+### Biconditional
+- `P ↔ Q` means both directions:
+  - `(P → Q) ∧ (Q → P)`
+- Equivalent to: `(P ∧ Q) ∨ (¬P ∧ ¬Q)`
+
+---
+
+## 2) Truth table essentials
+
+### Implication `P → Q`
+
+| P | Q | P→Q |
+|---|---|-----|
+| T | T | T |
+| T | F | F |
+| F | T | T |
+| F | F | T |
+
+Memory rule:
+- “A promise is broken only if P happens but Q does not.”
+
+### Biconditional `P ↔ Q`
+
+| P | Q | P↔Q |
+|---|---|-----|
+| T | T | T |
+| T | F | F |
+| F | T | F |
+| F | F | T |
+
+Memory rule:
+- True when both sides match.
+
+---
+
+## 3) Most useful equivalences
+
+### Eliminate implication
+- `P → Q ≡ ¬P ∨ Q`
+
+### Negate implication
+- `¬(P → Q) ≡ P ∧ ¬Q`
+
+### Contrapositive
+- `P → Q ≡ ¬Q → ¬P`
+
+### Biconditional expansion
+- `P ↔ Q ≡ (P → Q) ∧ (Q → P)`
+
+### De Morgan
+- `¬(P ∧ Q) ≡ ¬P ∨ ¬Q`
+- `¬(P ∨ Q) ≡ ¬P ∧ ¬Q`
+
+### Distribution
+- `P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)`
+- `P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R)`
+
+### Double negation
+- `¬¬P ≡ P`
+
+### Absorption
+- `P ∨ (P ∧ Q) ≡ P`
+- `P ∧ (P ∨ Q) ≡ P`
+
+---
+
+## 4) Valid inference rules to use
+
+### Modus Ponens
+- `P`
+- `P → Q`
+- Therefore `Q`
+
+### Modus Tollens
+- `P → Q`
+- `¬Q`
+- Therefore `¬P`
+
+### Hypothetical Syllogism
+- `P → Q`
+- `Q → R`
+- Therefore `P → R`
+
+### Disjunctive Syllogism
+- `P ∨ Q`
+- `¬P`
+- Therefore `Q`
+
+### Conjunction
+- `P`, `Q`
+- Therefore `P ∧ Q`
+
+### Simplification
+- `P ∧ Q`
+- Therefore `P`
+
+### Addition
+- `P`
+- Therefore `P ∨ Q`
+
+### Cases / Resolution style
+- `(P → R) ∧ (Q → R)` and `P ∨ Q`
+- Therefore `R`
+
+---
+
+## 5) Common fallacies to avoid
+
+### Affirming the consequent
+- `P → Q`
+- `Q`
+- Therefore `P` ❌
+
+### Denying the antecedent
+- `P → Q`
+- `¬P`
+- Therefore `¬Q` ❌
+
+### Invalid converse assumption
+- From `P → Q`, do **not** assume `Q → P`
+
+---
+
+## 6) Fast solving patterns
+
+### Pattern A: Check if statement is implication
+Rewrite:
+- `if P then Q` → `P → Q`
+- `P only if Q` → `P → Q`
+- `P if Q` → `Q → P`
+- `P unless Q` → `¬Q → P` or `P ∨ Q`
+- `P is sufficient for Q` → `P → Q`
+- `P is necessary for Q` → `Q → P`
+
+### Pattern B: To prove implication `P → Q`
+Try:
+1. Assume `P`
+2. Derive `Q`
+
+Or rewrite as:
+- `¬P ∨ Q`
+
+### Pattern C: To disprove implication `P → Q`
+Find one case:
+- `P = true`
+- `Q = false`
+
+### Pattern D: To negate implication
+- `¬(P → Q)` becomes:
+  - `P ∧ ¬Q`
+
+### Pattern E: To prove equivalence
+Show both directions:
+- `P → Q`
+- `Q → P`
+
+Or transform both sides to same form.
+
+### Pattern F: Consequence from premises
+To check if premises entail conclusion:
+- Look for direct rule application
+- Chain implications
+- Use contrapositive if conclusion is negative
+- Use contradiction if stuck
+
+---
+
+## 7) English phrase translation traps
+
+- “A only if B” = `A → B`
+- “A if B” = `B → A`
+- “A iff B” = `A ↔ B`
+- “Unless”:
+  - “A unless B” = `¬B → A`
+  - also equivalent to `A ∨ B`
+- “Either A or B”
+  - Usually inclusive: `A ∨ B`
+  - Exclusive only if explicitly stated
+
+Quick memory:
+- **Only if** points to the condition after it.
+- **If** introduces the sufficient condition.
+
+---
+
+## 8) Strategy by problem type
+
+### A. Truth-value / validity question
+1. Rewrite all implications
+2. Use truth table or targeted case check
+3. For validity, search for counterexample:
+   - premises true
+   - conclusion false
+
+### B. Simplification / equivalence proof
+1. Remove `→` and `↔`
+2. Push negations inward
+3. Apply De Morgan / distribution / absorption
+4. Compare final forms
+
+### C. Derivation / proof
+1. List premises
+2. Identify target
+3. If target is implication, assume antecedent
+4. Apply MP, MT, HS first
+5. Use contrapositive when conclusion is negated
+
+### D. Multiple implications
+Chain them:
+- `P → Q`, `Q → R`, `R → S` ⇒ `P → S`
+
+### E. Necessary vs sufficient
+- `P → Q`
+  - `P` is sufficient for `Q`
+  - `Q` is necessary for `P`
+
+---
+
+## 9) Minimal checklist
+
+Before answering:
+- Did I confuse `P if Q` with `P only if Q`?
+- Did I replace `P → Q` with `¬P ∨ Q` correctly?
+- Did I accidentally use converse/inverse?
+- If claiming invalidity, do I have a counterexample?
+- If claiming equivalence, did I prove both directions?
+
+---
+
+## 10) Tiny worked examples
+
+### Example 1
+Premises:
+- `P → Q`
+- `P`
+Conclusion: `Q`
+
+Use Modus Ponens ⇒ valid.
+
+### Example 2
+Premises:
+- `P → Q`
+- `¬Q`
+Conclusion: `¬P`
+
+Use Modus Tollens ⇒ valid.
+
+### Example 3
+Statement:
+- `¬(P → Q)`
+
+Rewrite:
+- `P ∧ ¬Q`
+
+### Example 4
+Translate:
+- “A only if B”
+
+Result:
+- `A → B`
+
+### Example 5
+Check fallacy:
+- `P → Q`, `Q`, therefore `P`
+
+This is affirming the consequent ⇒ invalid.
+
+---
+
+## 11) Best default workflow for LLM
+
+1. Translate English precisely.
+2. Rewrite `→`, `↔`.
+3. Identify target:
+   - prove, disprove, simplify, entailment?
+4. Apply:
+   - MP / MT / HS first
+5. If invalidity suspected:
+   - search counterexample with premises true, conclusion false
+6. State result clearly:
+   - valid / invalid / equivalent / not equivalent
+7. Mention key rule used.
+
+---
+
+## 12) One-line memory summary
+
+- `P → Q` means `¬P ∨ Q`
+- Negation of implication: `P ∧ ¬Q`
+- Contrapositive is equivalent
+- Converse/inverse are not
+- To refute implication: make antecedent true and consequent false

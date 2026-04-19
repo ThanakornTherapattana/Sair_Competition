@@ -1,0 +1,283 @@
+**Implication Problems — LLM Cheatsheet**
+
+Use this to solve statements of the form **P ⇒ Q** and related logic tasks.
+
+---
+
+## 1) Core Meaning
+
+**Implication:**  
+- `P ⇒ Q` means: “if P, then Q”
+- It is **false only when** `P` is true and `Q` is false.
+- In all other cases, it is true.
+
+### Truth Table
+| P | Q | P ⇒ Q |
+|---|---|-------|
+| T | T | T |
+| T | F | F |
+| F | T | T |
+| F | F | T |
+
+**Key intuition:**  
+An implication only promises what happens **when P holds**.  
+If `P` is false, the implication is automatically true.
+
+---
+
+## 2) Essential Equivalences
+
+These are the fastest tools.
+
+### Main rewrite
+- `P ⇒ Q ≡ ¬P ∨ Q`
+
+### Contrapositive
+- `P ⇒ Q ≡ ¬Q ⇒ ¬P`
+
+### Negation of implication
+- `¬(P ⇒ Q) ≡ P ∧ ¬Q`
+
+### Biconditional
+- `P ⇔ Q ≡ (P ⇒ Q) ∧ (Q ⇒ P)`
+
+---
+
+## 3) Valid Inference Patterns
+
+### Modus Ponens
+- `P`
+- `P ⇒ Q`
+- Therefore `Q`
+
+### Modus Tollens
+- `P ⇒ Q`
+- `¬Q`
+- Therefore `¬P`
+
+### Hypothetical Syllogism
+- `P ⇒ Q`
+- `Q ⇒ R`
+- Therefore `P ⇒ R`
+
+### Disjunctive form
+Since `P ⇒ Q ≡ ¬P ∨ Q`, sometimes use OR reasoning.
+
+---
+
+## 4) Common Invalid Patterns
+
+### Converse error
+- `P ⇒ Q`
+- `Q`
+- Therefore `P` ❌
+
+### Inverse error
+- `P ⇒ Q`
+- `¬P`
+- Therefore `¬Q` ❌
+
+### What is valid instead?
+From `P ⇒ Q`, you may conclude:
+- contrapositive: `¬Q ⇒ ¬P`
+- not the converse `Q ⇒ P`
+- not the inverse `¬P ⇒ ¬Q`
+
+---
+
+## 5) How to Prove an Implication
+
+To prove `P ⇒ Q`, use one of these:
+
+### Direct proof
+Assume `P`, derive `Q`.
+
+### Contrapositive
+Prove `¬Q ⇒ ¬P`.
+
+### Contradiction
+Assume `P` and `¬Q`, derive contradiction.
+
+### Vacuous proof
+If `P` is impossible/false, then `P ⇒ Q` is true.
+
+### Trivial proof
+If `Q` is always true, then `P ⇒ Q` is true.
+
+---
+
+## 6) How to Disprove an Implication
+
+To show `P ⇒ Q` is false, find **one counterexample** where:
+- `P` is true
+- `Q` is false
+
+That is enough.
+
+---
+
+## 7) Set-Theoretic Interpretation
+
+`P(x) ⇒ Q(x)` means:
+- every object satisfying `P` also satisfies `Q`
+
+Equivalent set view:
+- `{x : P(x)} ⊆ {x : Q(x)}`
+
+To disprove:
+- find `x` such that `P(x)` true and `Q(x)` false
+
+---
+
+## 8) Quantifiers + Implication
+
+### Universal implication
+- `∀x (P(x) ⇒ Q(x))`
+means: every `P` is a `Q`
+
+To prove:
+- take arbitrary `x`
+- assume `P(x)`
+- show `Q(x)`
+
+To disprove:
+- find one `x` with `P(x) ∧ ¬Q(x)`
+
+### Existential implication
+- `∃x (P(x) ⇒ Q(x))`
+Be careful:
+- since `P ⇒ Q ≡ ¬P ∨ Q`, this is often easy to satisfy
+- any `x` with `¬P(x)` already makes the implication true
+
+### Negations
+- `¬∀x(P⇒Q) ≡ ∃x(P ∧ ¬Q)`
+- `¬∃x(P⇒Q) ≡ ∀x(P ∧ ¬Q)` only after rewriting carefully:
+  - `¬∃x(P⇒Q) ≡ ∀x¬(P⇒Q) ≡ ∀x(P ∧ ¬Q)`
+
+---
+
+## 9) Necessary vs Sufficient
+
+For `P ⇒ Q`:
+
+- `P` is **sufficient** for `Q`
+- `Q` is **necessary** for `P`
+
+Language map:
+- “if P, then Q” → `P ⇒ Q`
+- “P only if Q” → `P ⇒ Q`
+- “P is sufficient for Q” → `P ⇒ Q`
+- “Q is necessary for P” → `P ⇒ Q`
+
+Common traps:
+- “P if Q” → `Q ⇒ P`
+- “P unless Q” → `¬Q ⇒ P` and often `P ∨ Q`
+
+---
+
+## 10) Translation Guide
+
+### Common English forms
+- “If P, then Q” → `P ⇒ Q`
+- “P only if Q” → `P ⇒ Q`
+- “Q if P” → `P ⇒ Q`
+- “P whenever Q” → `Q ⇒ P`
+- “P is necessary for Q” → `Q ⇒ P`
+- “P is sufficient for Q” → `P ⇒ Q`
+- “P unless Q” → `¬Q ⇒ P`
+
+Check carefully which clause is the condition.
+
+---
+
+## 11) Fast Solving Strategy
+
+When given an implication problem:
+
+### A. If asked whether implication is true
+1. Rewrite as `¬P ∨ Q`
+2. Or test only bad case: `P = T`, `Q = F`
+
+### B. If asked to prove
+1. Assume antecedent `P`
+2. Try to derive `Q`
+3. If hard, switch to contrapositive
+
+### C. If asked to disprove
+1. Search for `P ∧ ¬Q`
+2. One example is enough
+
+### D. If with quantifiers
+1. For `∀x(P⇒Q)`, test arbitrary `x`
+2. For disproof, find witness with `P(x) ∧ ¬Q(x)`
+
+---
+
+## 12) Useful Mini-Patterns
+
+### Show implication true
+- If `P` false → done
+- If `Q` true → done
+
+### Compare implications
+- Stronger antecedent, weaker consequent usually makes implication easier to prove
+- Weaker antecedent, stronger consequent makes it harder
+
+### Chain implications
+If you can show:
+- `P ⇒ R`
+- `R ⇒ Q`
+then conclude `P ⇒ Q`
+
+---
+
+## 13) Counterexample Template
+
+To refute `P ⇒ Q`:
+- Pick object/value `a`
+- Verify `P(a)` true
+- Verify `Q(a)` false
+- Therefore `P ⇒ Q` is false
+
+Example structure:
+> Let `a = ...`. Then `P(a)` holds, but `Q(a)` does not. Hence the implication fails.
+
+---
+
+## 14) Pitfall Checklist
+
+Before finalizing:
+- Did you confuse implication with biconditional?
+- Did you accidentally use converse instead of contrapositive?
+- Did you remember false antecedent makes implication true?
+- Did you disprove by finding `P ∧ ¬Q`, not merely `¬P`?
+- Did you translate “only if” correctly?
+- Did you handle quantifiers in the right order?
+
+---
+
+## 15) One-Line Memory Aids
+
+- `P ⇒ Q` fails only at `P ∧ ¬Q`
+- Prove implication: assume `P`
+- Disprove implication: find `P` true, `Q` false
+- Best rewrite: `¬P ∨ Q`
+- Best equivalent form: contrapositive `¬Q ⇒ ¬P`
+
+--- 
+
+## 16) Minimal Answer Template for LLMs
+
+**To prove:**  
+“Assume `P`. Then ... Therefore `Q`. Hence `P ⇒ Q`.”
+
+**To prove by contrapositive:**  
+“We prove `¬Q ⇒ ¬P`. Assume `¬Q`. Then ... so `¬P`. Therefore `P ⇒ Q`.”
+
+**To disprove:**  
+“Take `x = ...`. Then `P(x)` is true and `Q(x)` is false. So `P ⇒ Q` is false.”
+
+**To evaluate quickly:**  
+“Since `P ⇒ Q ≡ ¬P ∨ Q`, the statement is ...”
+
+If you want, I can also turn this into a **decision tree**, **truth-table mini guide**, or **natural-language translation cheat sheet**.

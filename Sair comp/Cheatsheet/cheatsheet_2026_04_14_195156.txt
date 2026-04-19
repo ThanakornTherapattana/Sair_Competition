@@ -1,0 +1,94 @@
+CHEATSHEET:
+Semantics
+- Work in arbitrary magmas only; variables are universally quantified; parentheses are rigid.
+- Eq1 ⇒ Eq2 means: every magma satisfying Eq1 satisfies Eq2.
+
+Valid inference only
+- Uniform substitution into Eq1 or any already derived identity.
+- Variable renaming.
+- Symmetry, transitivity.
+- Single-step congruence only:
+  - A=B ⇒ (A*C)=(B*C)
+  - A=B ⇒ (C*A)=(C*B)
+- No reassociation, cancellation, commutativity, or rewriting inside a deep subterm without explicit congruence steps.
+
+Primary decision rule
+- Inspect Eq2 first. Every derivation must target one of:
+  1) exact left side of Eq2,
+  2) exact right side of Eq2,
+  3) a collapse law making both sides identical.
+- If after 3–5 targeted substitutions no such law appears, stop proof search and test countermodels.
+- Do not continue symbolic exploration once steps stop reducing Eq2-shape.
+
+What counts as a usable law
+- Strong: s=t where s or t is exactly a side of Eq2.
+- Strong: universal collapse of all elements, or of all products of the needed shape.
+- Weak and usually insufficient:
+  - x=x*F(...)
+  - x=F(...*x)
+  - x*x=H(...)
+  unless a substitution turns it directly into a side of Eq2.
+- Never treat a weak self-embedding law as proving unrelated product identities.
+
+Forced-use rule
+- If you derive any law matching a side/core of Eq2, immediately instantiate/chase it until both Eq2 sides become the same term or clearly do not.
+- Never abandon a proof while such a matching law exists.
+- Conversely, if the derived law cannot be applied to either side of Eq2 in 1–2 explicit steps, treat it as non-progress.
+
+Reliable TRUE patterns
+1. One-element collapse
+- If substitution gives p=T with p arbitrary and T not containing p, all elements are equal; Eq2 is true.
+- Also if an arbitrary term S can replace x and Eq1 yields S=T independent of S.
+
+2. Full target-shape collapse
+- If you derive exactly the left and right sides of Eq2 both equal to one common term, done.
+- If Eq2 is x=R and Eq1 lets you derive x=C and R=C by explicit substitutions/chains, done.
+
+3. Product-family collapse only when genuinely universal
+- Accept only identities of form p*q=K(...) where p,q are arbitrary placeholders after substitution.
+- Then instantiate to both product sides of Eq2.
+- Reject “x*x = ...” as universal product collapse.
+
+High-yield substitutions
+- If Eq2 is x = T, substitute x:=T into Eq1; also try substitutions making Eq1’s RHS become T.
+- If Eq2 is x*y = T, try x:=x*y and y:=x*y in Eq1 only if this produces exactly x*y on one side.
+- If Eq2 has repeated prefix/suffix, derive equality for the inner core first, then apply one congruence step.
+- For Eq1 of form x = F(...x...), substitute x by the whole side of Eq2, not random terms.
+
+False guards from history
+- From x*x = (...) do NOT infer arbitrary mixed products are equal. This blocks false TRUEs like
+  x*x=(y*z)*(z*w) ⇒ x*(y*z)=y*(x*z).
+- From x = x*(...) or x = (...)*x do NOT infer arbitrary long RHS forms unless Eq2 is obtained by explicit substitution/congruence.
+- From x = complicated term not containing some Eq2 variables in matching places, do not assume Eq2’s fresh shape follows.
+- If Eq1 constrains only diagonal terms x*x, and Eq2 is about mixed terms x*(...), y*(...), default FALSE unless a genuine collapse law is proved.
+- If Eq1 gives one absorption-style representation of x, and Eq2 asserts a different unrelated nesting of x,y,z,w, default FALSE unless exact reduction is shown.
+
+TRUE-preserving reminders from history
+- Many x = F(...,x,...) laws force collapse after substituting x by F or by an Eq2 side. Always test this before counterexample search.
+- If Eq1 is x*y = G(...)*y or y*G(...), try setting x:=y or substituting x*y into x; sometimes this yields a constant x*x law strong enough to prove Eq2.
+- If Eq1 is x = RHS with x appearing only on RHS inside a fixed context, try repeating once only when it makes Eq2’s RHS appear exactly. One useful repeat is enough; more usually drifts.
+
+Stop conditions for proof search
+- Stop immediately with TRUE once both Eq2 sides are linked to one term.
+- Stop derivation and switch to models when:
+  - all tried substitutions preserve only self-embedding forms,
+  - no side/core of Eq2 has been matched,
+  - proposed next step increases term size without approaching Eq2.
+
+Counterexample protocol
+- Use only when no usable law remains.
+- First test standard tiny magmas symbolically:
+  1) left projection a*b=a
+  2) right projection a*b=b
+  3) constant magma a*b=c
+  4) 2-element tables
+- Check Eq1 first; only if Eq1 holds, test Eq2.
+- If Eq1 fails in all standard models but still no proof, try a custom 2-element table aimed at preserving Eq1’s pattern (diagonal-only, right-absorbing, etc.).
+- Never present a countermodel unless Eq1 has been fully verified in it.
+
+Micro-checklist
+- Parse exactly.
+- Aim every substitution at Eq2.
+- Use any derived matching property immediately.
+- Distinguish diagonal collapse (x*x only) from universal product collapse.
+- If no Eq2-relevant progress after a few attempts, prefer FALSE via tiny verified model.

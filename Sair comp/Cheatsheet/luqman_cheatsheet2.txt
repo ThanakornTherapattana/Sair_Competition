@@ -1,0 +1,59 @@
+Definitions:
+	•	A magma is a set with a binary operation and NO assumed properties.
+	•	“Implies” means: for every magma, if Equation 1 holds universally, then Equation 2 must also hold.
+STRUCTURE ANALYSIS (MANDATORY)
+
+Analyze Equation 1 before any derivation.
+
+Check for global constraints:
+	•	Does RHS ignore variables from LHS? → operation is constant
+	•	Does it force projection (xy = x or xy = y)?
+	•	Does it enforce idempotency or absorption?
+
+If a strong structure is detected:
+Evaluate Equation 2 under that structure directly.
+DERIVATION (STRICT RULES)
+
+Attempt a chain of implications:
+
+Equation 1 ⇒ Step 1 ⇒ Step 2 ⇒ … ⇒ Equation 2
+
+Allowed rules ONLY:
+	1.	Substitution
+	2.	Renaming
+	3.	Congruence:
+	•	From A = B → A * C = B * C
+	•	From A = B → C * A = C * B
+
+STRICTLY FORBIDDEN:
+	•	Cancellation
+	•	Reassociation (changing parentheses)
+	•	Commutativity
+	•	Treating any term as identity
+	•	Global rewriting inside nested expressions
+
+CRITICAL:
+	•	Every step must preserve parentheses exactly
+	•	No implicit rewriting
+	•	No skipping steps
+COUNTEREXAMPLE (IF NEEDED)
+
+Only if derivation fails:
+
+Construct a magma with 2–3 elements.
+
+STRICT VALIDATION REQUIRED:
+	1.	FULLY VERIFY Equation 1:
+	•	Check ALL combinations of variables
+	•	If magma has n elements and k variables → check n^k cases
+	•	If ANY case fails → discard the magma
+	2.	ONLY after Equation 1 is fully verified:
+	•	Find ONE case where Equation 2 fails
+	3.	If you cannot fully verify Equation 1:
+abandon the counterexample
+INVALID counterexamples are NOT allowed.
+DECISION RULE (CRITICAL)
+	•	You may output FALSE ONLY if a VALID counterexample is fully verified.
+	•	If NO valid counterexample exists → you MUST output TRUE.
+Failure to derive Equation 2 is NOT evidence of FALSE.
+FINAL OUTPUT (STRICT)

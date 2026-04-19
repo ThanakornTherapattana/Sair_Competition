@@ -1,0 +1,90 @@
+CHEATSHEET:
+
+1. Semantics and proof standard
+- Pure magma syntax only; parentheses matter.
+- Eq1 ⇒ Eq2 means: every magma satisfying Eq1 universally also satisfies Eq2 universally.
+- Say TRUE only with one of:
+  a) Eq2 is a direct instance of Eq1, or
+  b) a verified rewrite chain turns one side of Eq2 into the other, or
+  c) a verified singleton trigger.
+- Say FALSE only with a fully checked countermodel: Eq1 verified for all assignments, then one assignment falsifying Eq2.
+
+2. Only safe derivations
+- From Eq1, you may only:
+  a) identify variables / substitute terms into Eq1 to get universal instances;
+  b) use transitivity when two universal instances have exactly the same whole left side.
+- Never extract a sublaw from A=B unless that sublaw itself is obtained by valid transitivity between full identities.
+- Never infer projection / idempotence / absorption / commutativity / constancy unless explicitly derived by the allowed moves above.
+
+3. Usefulness test for any derived law
+- A derived law is usable only if it rewrites all or part of Eq2 immediately.
+- If a law does not match a subterm of Eq2 (or a subterm created after one rewrite), do not base the verdict on it.
+- Do not derive global behavioral claims (“therefore the magma is left projection / constant / singleton”) unless the claim itself is formally forced.
+
+4. Rewrite discipline
+- After every derived law L=R, try both directions only if one direction strictly reduces Eq2 toward the target side.
+- Prefer rewrites that:
+  a) replace a full side of Eq2 by the other;
+  b) collapse an outermost subterm of Eq2;
+  c) create an exact Eq1-instance shape on a side of Eq2.
+- If no current law rewrites Eq2, continue targeted instantiation of Eq1; do not drift into unrelated algebra.
+
+5. Targeted instantiation strategy
+- Generate only 1-step identifications/substitutions whose resulting RHS/LHS resembles Eq2 or one of its proper subterms.
+- Main target patterns:
+  a) if Eq2 is x = T, try to make Eq1 produce x = S where S matches an outer or inner piece of T;
+  b) if Eq2 is S = T, try to rewrite S toward T or T toward S.
+- Exhaust obvious Eq2-shaped instantiations before any model search.
+
+6. Strong anti-fabrication bans
+- Never “cancel”.
+- Never replace an inner term by a fresh variable unless that substitution is applied to the whole equation as a legal instance.
+- Never reason from “this term contains x, so it must equal x” or “same leftmost/rightmost leaf, so equal”.
+- Never infer from x = x*t or x = t*x that t is arbitrary, surjective, or projection.
+- Never infer from “all squares equal” that all products are equal.
+- Never infer from an identity with many variables on one side that the operation is constant.
+- Never infer singleton unless some universal instance has form u = T with variable u not occurring in T.
+
+7. Same-left transitivity: exact use only
+- Valid: if universal instances give L=A and L=B with identical whole left side L, conclude A=B.
+- Invalid: comparing x=A with y=B, or comparing by “same leftmost variable”, or extracting inner equalities from A=B.
+- After obtaining A=B, immediately test whether A or B is an Eq2 subterm. If not, deprioritize.
+
+8. Special caution for common false TRUE patterns
+- Eq1 of form x = complex(x,...) does NOT by itself imply x*x=x, x*y=x, singleton, or projection.
+- Eq1 of form x*x = T(...) does NOT imply all terms/products are equal.
+- Eq1 of form (x*y)*z = (...) does NOT imply independence of x,y,z unless shown by actual rewrites.
+- If your intended proof concludes a very strong law, check: did that law directly rewrite Eq2? if not, do not use it.
+
+9. Decisive stop rule before FALSE search
+Go to counterexample search only if all are true:
+- Eq2 is not a direct instance of Eq1;
+- no singleton trigger was found;
+- every currently derived universal law has been tried on Eq2;
+- no untried Eq1 instantiation obviously matching Eq2’s outer shape or immediate subterms remains.
+If any usable rewrite exists, do not search for a model yet.
+
+10. Counterexample search order
+- First test tiny standard magmas:
+  a) right projection a*b=b
+  b) left projection a*b=a
+  c) constant operation a*b=c
+- Then 2-element custom tables only if needed.
+- For projection magmas, evaluate by leaf rule:
+  a) right projection: any term = its rightmost leaf;
+  b) left projection: any term = its leftmost leaf.
+
+11. Counterexample verification protocol
+- For a candidate magma, verify Eq1 on every assignment of its variables. If any assignment fails, discard the magma immediately.
+- Only after Eq1 is fully verified, test Eq2.
+- For Eq2 failure, one assignment suffices.
+- Never present a table with partial or mistaken checking.
+
+12. TRUE-preserving rule from past miss
+- If Eq1 already collapses all instances of the LHS shape of Eq2 to one common term, use that to prove Eq2 before searching for models.
+- In particular, when Eq1 directly defines x*y (or another Eq2 side) as a term, compare different instances with the same whole left side to force equality between corresponding RHS terms, then rewrite Eq2.
+
+13. Final bias correction
+- Prefer FALSE unless there is an explicit rewrite proof or singleton proof.
+- Prefer TRUE only when the proof actually transforms Eq2.
+- If reasoning starts talking about global algebraic behavior without an Eq2 rewrite, stop: you are drifting.

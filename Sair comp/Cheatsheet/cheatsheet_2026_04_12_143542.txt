@@ -1,0 +1,32 @@
+CHEATSHEET:
+
+**1. Parse & Plan**:
+* Identify all distinct variables in Equation 1 (Eq1). Note if Eq1 has a single variable on LHS (e.g., `x = T`) or multi-term LHS.
+* **Initial Check for Trivial Magma**: ONLY if Eq1 is of the form `x = T` where `x` is a variable and `x` does NOT appear in term `T`, then Eq1 forces a one-element magma (all elements equal). Implication is TRUE.
+* **Instance Check**: If Eq2 is a substitution instance of Eq1 (i.e., Eq2 can be obtained by substituting terms for variables in Eq1), then implication is TRUE.
+
+**2. Systematic Deduction (Proof-First Mandatory)**:
+* **Phase 1: Generate Candidate Laws**.
+    * For each unordered pair of distinct variables in Eq1, set them equal, substitute into Eq1, and simplify. Record potential laws (e.g., idempotence `x*x=x`, left projection `x*y=x`, right projection `x*y=y`, commutativity `x*y=y*x`).
+* **Phase 2: Validate and Apply Laws (Strict)**.
+    * **Law Validation (Essential)**: A candidate law is universal for Eq1 **only if** substituting the law into the original Eq1 reduces Eq1 to an identity (e.g., `x=x` or `A=B` where A and B are identical after substitution) for all variable assignments. Test this by symbolic substitution.
+    * **Proof Attempt with Validated Laws**: For each validated universal law:
+        1. Use the law to simplify Eq2. If Eq2 simplifies to an obvious identity (e.g., `x=x`), implication is TRUE. Provide a concise proof.
+        2. If Eq2 simplifies to a non-identity equation (e.g., `x=y`), **do not conclude**; instead, check if this new equation is universally forced by Eq1. Test by seeing if it can be derived from Eq1 or if substituting it into Eq1 yields an identity. If yes, TRUE; if no, continue.
+    * **Iterate**: If one law doesn't suffice, combine derived laws or make new equal-substitutions in Eq1 to deduce stronger laws. Continue until no new laws or Eq2 is resolved.
+
+**3. Counterexample Search (Trigger Only After Deduction Exhaustion)**:
+* **Triggers**: 
+    - No validated universal laws exist from Phase 2, OR
+    - All validated laws have been applied, and Eq2 is not forced, and forcedness tests fail.
+* **Method**:
+    * Search small magmas (1-element, then 2-element) that satisfy **all validated universal laws** (if any) and Eq1 universally.
+    * **Verification Protocol**: For a candidate magma, verify Eq1 holds for **all possible assignments** of its variables. For n variables in Eq1, check size^n assignments. Only if Eq1 holds universally, then test if Eq2 fails for any assignment. A single failure suffices for a counterexample.
+    * **Reporting**: Define set and operation table, confirm universal satisfaction of Eq1, and provide a specific assignment breaking Eq2.
+
+**4. Critical Pitfall Guards**:
+* **Avoid Premature Constant Magma Conclusion**: If Eq1 is not of the form `x = T` with x absent from T, do not assume constant magma. Even if a variable appears on one side only, it may not force all products equal; proceed with deduction.
+* **Law Validation Rigor**: Do not assume a law is universal without substituting back into original Eq1. A law derived from a substitution instance must be validated globally.
+* **Single-Variable Eq1 Caution**: If Eq1 has only one variable, it cannot directly imply multi-variable laws. Validate carefully; often, it may force idempotence or constant behavior.
+* **Non-Identity Simplification**: When Eq2 simplifies to `x=y` or similar, explicitly test if Eq1 forces `x=y` universally (e.g., by deriving that law). If not, a counterexample with distinct x and y may exist.
+* **Proof Priority**: Always attempt to use derived laws to simplify Eq2 before considering counterexamples. Do not abort proof attempts due to Eq2 complexity.

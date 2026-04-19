@@ -1,0 +1,42 @@
+CHEATSHEET:
+
+**1. Parse & Plan**:
+*   Identify all distinct variables in Equation 1 (Eq1). Count them (n).
+*   **Critical**: An equation holds universally in a magma if it is true for **all** (size)^n assignments of its variables to magma elements.
+
+**2. Systematic Deduction (Primary Path)**:
+*   **Phase 1: Exhaustive Equal-Substitutions**.
+    * For **every** unordered pair of distinct variables in Eq1, set them equal, substitute into Eq1, and simplify to deduce new candidate equations (e.g., idempotence, projection).
+*   **Phase 2: Validate & Apply Derived Laws**.
+    * **Non-Negotiable Test**: A candidate law (e.g., x*y = x) is a **universal consequence** of Eq1 **only if** substituting it into the *original* Eq1 yields a tautology (e.g., x=x) **for all variables**. Perform this substitution check.
+    * **If a valid universal law is found**: Use it to simplify Eq2.
+        * If Eq2 simplifies to an obvious identity (e.g., x=x), the implication is **TRUE**. Construct a concise proof (≤4 steps).
+        * **CRITICAL FIX**: If Eq2 simplifies to a **non-identity** (e.g., x=y), this is **NOT** a proof of falsity. You must now **find and verify** a concrete magma where this derived law holds and Eq2 fails. Proceed to Step 3.
+    * **Stop Condition**: If deduction proves the magma must be trivial (one element), implication is **TRUE**.
+
+**3. Exhaustive Counterexample Search (Fallback Path)**:
+*   **Trigger**: Phase 2 yields no decisive universal law, OR a valid law simplifies Eq2 to a non-identity.
+*   **Method**: Systematically test small magmas. **Priority Order**: 1-element, then 2-element magmas (all 4 operations up to isomorphism).
+*   **Verification Protocol (MANDATORY)**:
+    1.  **For Eq1**: You **must** verify the candidate magma satisfies Eq1 for **all possible assignments** of its variables. For n variables, there are (size)^n assignments. Perform this full check.
+    2.  **Only if** Step 1 passes, **then for Eq2**: Check if there exists **any** assignment where Eq2 evaluates to False.
+*   **Reporting a Counterexample**: You MUST explicitly:
+    *   Define the set (e.g., {0,1}) and the **full** operation table.
+    *   State it satisfies Eq1 universally (cite the exhaustive verification).
+    *   Provide a *specific* variable assignment where Eq2 fails, showing the step-by-step computation.
+*   **Common Pitfalls**:
+    *   The constant magma (all products equal) often satisfies Eq1. Test it first. If it also satisfies Eq2, it is NOT a counterexample.
+    *   The left-projection magma (x*y=x) and right-projection magma (x*y=y) are common candidates. Test them.
+*   If all common 1 and 2-element models fail, state that no small counterexample was found and the implication is likely **TRUE**. Do not guess.
+
+**4. Critical Reasoning Guards (ENHANCED)**:
+*   **False Derivation Trap**: A derived equation is **not** a universal law of Eq1 unless it passes the substitution test in Phase 2. Never assume independence.
+*   **Overconfidence Guard**: If a derived law (like x*y=x) makes Eq2 simplify to a non-identity, you have **not** proven the implication false. You must **find and verify** a concrete magma where that law holds and Eq2 fails. If you cannot find one, the implication may be true.
+*   **Completeness Guard**: A single satisfying assignment for Eq1 is meaningless. Universal satisfaction requires checking **all** assignments for the chosen model size.
+*   **Complexity Signal**: If deduction chains grow long (>5 steps) or circular without a clear result, **switch to counterexample search** in Step 3.
+*   **NEW: Law Validation Check**: Before claiming a law like x*y=x is a consequence of Eq1, substitute it BACK into Eq1. If the result is not a tautology (e.g., yields x=z), the law is NOT universally valid and cannot be used to simplify Eq2. This was a primary failure mode.
+
+**5. Output Structure**:
+VERDICT: [TRUE/FALSE]
+REASONING: [2-3 sentence summary of the decisive logic]
+PROOF: [If TRUE: concise derivation steps. If FALSE: full counterexample description as per Step 3 protocol.]

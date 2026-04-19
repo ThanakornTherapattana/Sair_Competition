@@ -1,0 +1,69 @@
+CHEATSHEET:
+Magma setting:
+- One binary operation * only.
+- Assume no associativity, commutativity, identity, inverses, cancellation, idempotence, order, or singleton.
+
+Meaning:
+- H ⇒ T means: every magma satisfying H for all assignments also satisfies T for all assignments.
+
+Default strategy:
+- Pattern-match first.
+- If no very short legal derivation appears, test tiny countermodels immediately.
+- Prefer FALSE unless a clean proof exists.
+
+Only legal proof moves:
+- Rename variables.
+- Substitute arbitrary terms for variables in the ENTIRE law.
+- One-step congruence only: from A=B infer A*C=B*C and C*A=C*B.
+
+Strict bans:
+- No cancellation of common left/right factors.
+- No reassociation or parenthesis changes.
+- No commutativity or swapping arguments.
+- No deleting factors, “outer part disappears”, “common prefix/suffix”.
+- No fixed-point shortcuts: x=T*x does not give x=T; x=x*T does not give T=id.
+- No semantic leap from one equation to “the operation is constant/projection/singleton/idempotent” unless that global law is separately proved by legal moves.
+
+Operational no-inner-rewriting rule:
+- You may use H only after matching an entire side of an instantiated copy of H.
+- You may NOT rewrite a subterm inside a larger term just because it resembles H.
+- If your proof says “replace the inner subterm”, “apply H inside”, or “insert an extra factor”, it is invalid unless you first obtained equality of the whole enclosing terms by explicit one-step congruence.
+- Legal: from A=B infer (A*C)=(B*C).
+- Illegal: inside X*(A*Y), directly replace A by B.
+
+Universality sanity:
+- H is universal, but one universal equation between composite terms usually does NOT classify all magmas.
+- Fresh variables on one side do not make that side “arbitrary” or “independent”.
+- From x*y = F(x,y,z,...) do not conclude x*y=x, constancy, projection, etc. without a legal derivation.
+
+Tiny countermodels to test first:
+- Right projection: a*b=b.
+- Left projection: a*b=a.
+- Constant magma: a*b=c for fixed c.
+- Then, if needed, a 2-element custom table.
+
+Mechanical evaluation rules:
+- In right projection, every term evaluates to its rightmost variable.
+- In left projection, every term evaluates to its leftmost variable.
+- In a constant magma, every non-variable product evaluates to c.
+
+Projection verification rule:
+- When testing left/right projection, fully reduce BOTH sides all the way to the leftmost/rightmost variable before deciding.
+- Do not stop early.
+- Example in right projection: (y*(y*x))*(z*x) reduces to x*x to x, not to something depending on y or z.
+- If T becomes x*y = z*(y*(w*y)), then in right projection both sides reduce to y, so T holds.
+
+Counterexample discipline:
+- A candidate model is usable only after H is fully checked in that model.
+- Do not say “choose x≠y” unless, after full reduction/evaluation, the two sides really become different variables/constants.
+
+Positive-pattern heuristic:
+- If H has form x=F(x,...) or x=...x... , try whole-term self-substitution into the x-slot of H.
+- Some TRUE cases come from self-nesting of the full RHS/LHS term, not from semantic collapse.
+- But every step must still be an allowed whole-law substitution/congruence step.
+
+Good habits:
+- Keep derivations extremely short.
+- Track parentheses exactly.
+- If the argument needs “simplify”, “cancel”, “clearly projection”, or “forces singleton”, do not trust it.
+- When torn between a shaky proof and a checked tiny model, trust the checked model.
